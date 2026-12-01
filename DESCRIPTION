@@ -2,7 +2,7 @@ Package: rtauargus.native
 Type: Package
 Title: Using Tau-Argus from R
 Language: fr
-Version: 1.3.6-0.8.5
+Version: 1.3.6-0.8.6
 Depends: R (>= 4.1.0)
 Imports:
     purrr (>= 0.2),
@@ -16,7 +16,6 @@ Imports:
     sdcHierarchies,
     igraph,
     lifecycle,
-    tauargusengine (>= 0.5.3)
 Suggests:
     testthat,
     knitr,
@@ -25,82 +24,86 @@ Suggests:
     tictoc
 Authors@R: c(
     person(
-      given = c("Trygve", "Tatsuya"),
-      family = "Falch",
-      email = "trygve.falch@gmail.com",
-      role = c("aut", "cre")
+    given = c("Trygve", "Tatsuya"),
+    family = "Falch",
+    email = "trygve.falch@gmail.com",
+    role = c("aut", "cre")
     ),
     person(
-      "Pierre-Yves", "Berrard",
-      email = "pierre-yves.berrard@insee.fr",
-      role = c("aut")
-    ),
-	person(
-	  "Julien", "Jamme",
-	  email = "julien.jamme@insee.fr",
-	  role = c("aut")
-	),
-	person(
-	  "Nathanaël", "Rastout",
-	  email = "nathanael.rastout@insee.fr",
-	  role = c("aut")
-	),
-	person(
-	  "Jeanne", "Pointet",
-	  role = c("aut")
-	),
-	person(
-	  "Félix", "Beroud",
-	  role = c("aut")
-	),
-	person(
-	  "André-Raymond", "Socard",
-	  role = c("aut")
-	),
-	person(
-	  "Wistan", "Pomel",
-	  role = c("aut")
-	),
-	person(
-	  "Clara", "Baudry",
-	  email = "clara.baudry@insee.fr",
-	  role = c("aut")
-	),
-    person(
-      family = "Institut National de la Statistique et des Études Économiques",
-      role = "cph"
+    "Pierre-Yves", "Berrard",
+    email = "pierre-yves.berrard@insee.fr",
+    role = c("aut")
     ),
     person(
-      "Peter-Paul", "de Wolf",
-      role = "ctb",
-      comment = "Tau-Argus core, HiTaS and rounder"
+    "Julien", "Jamme",
+    email = "julien.jamme@insee.fr",
+    role = c("aut")
     ),
     person(
-      "Anco", "Hundepool",
-      role = "ctb",
-      comment = "Original Tau-Argus"
+    "Nathanaël", "Rastout",
+    email = "nathanael.rastout@insee.fr",
+    role = c("aut")
     ),
     person(
-      "Sarah", "Giessing",
-      role = "ctb",
-      comment = "GHMITER and audit"
+    "Jeanne", "Pointet",
+    role = c("aut")
     ),
     person(
-      "Jordi", "Castro",
-      role = "ctb",
-      comment = "Network solutions and CTA"
+    "Félix", "Beroud",
+    role = c("aut")
     ),
     person(
-      "Matteo", "Fischetti",
-      role = "ctb",
-      comment = "CSP library"
+    "André-Raymond", "Socard",
+    role = c("aut")
     ),
     person(
-      family = "ERGO-Code",
-      role = "ctb",
-      comment = "HiGHS solver"
+    "Wistan", "Pomel",
+    role = c("aut")
+    ),
+    person(
+    "Clara", "Baudry",
+    email = "clara.baudry@insee.fr",
+    role = c("aut")
+    ),
+    person(
+    family = "Institut National de la Statistique et des Études Économiques",
+    role = "cph"
+    ),
+    person(
+    "Peter-Paul", "de Wolf",
+    role = "ctb",
+    comment = "Tau-Argus core, HiTaS and rounder"
+    ),
+    person(
+    "Anco", "Hundepool",
+    role = "ctb",
+    comment = "Original Tau-Argus"
+    ),
+    person(
+    "Sarah", "Giessing",
+    role = "ctb",
+    comment = "GHMITER and audit"
+    ),
+    person(
+    "Jordi", "Castro",
+    role = "ctb",
+    comment = "Network solutions and CTA"
+    ),
+    person(
+    "Matteo", "Fischetti",
+    role = "ctb",
+    comment = "CSP library"
+    ),
+    person(
+    family = "ERGO-Code",
+    role = "ctb",
+    comment = "HiGHS solver"
+    ),
+    person("Statistics Netherlands", role = c("ctb", "cph"), comment = "Tau-Argus core, HiTaS and rounder"),
+    person("M.D.", "Montes de Oca", role = c("ctb", "cph"), comment = "CSP library"),
+    person("J.J.", "Salazar", role = c("ctb", "cph"), comment = "CSP and CRP libraries"),
+    person("HiGHS", role = c("ctb", "cph"), comment = "Bundled HiGHS solver")
     )
-  )
 Description: Protects statistical tables using the native Tau-Argus
     engine and the HiGHS solver, both bundled in the distribution.
     Retains the high-level interface developed by INSEE; usage follows
@@ -108,7 +111,12 @@ Description: Protects statistical tables using the native Tau-Argus
     no TauArgus.exe is required (cross-platform native engine), and
     audit() reports the realized bounds of a table, the native
     alternative to intervalle.exe.
-License: MIT + file LICENSE
+SystemRequirements: CMake >= 3.16 and a C++ compiler; the
+    package builds the bundled tauargus-engine native sources
+    and HiGHS (1.15.1) from its own sources at install time.
+NeedsCompilation: yes
+Config/tauargus/engine: 1361c8db5b0610797886552ca99f118cc890d04a (HiGHS 1.15.1)
+License: EUPL
 Encoding: UTF-8
 LazyData: true
 VignetteBuilder: knitr
@@ -118,8 +126,8 @@ URL: https://github.com/trygu/rtauargus.native,
     https://inseefrlab.github.io/rtauargus/
 BugReports: https://github.com/trygu/rtauargus.native/issues
 Roxygen: list(markdown = TRUE)
-StagedInstall: no
 Config/roxygen2/version: 8.1.1
 Config/rtauargus/upstream-version: 1.3.6
 Config/rtauargus/upstream-revision: 2a1e6b158aded6799d559d124bda163f9029499d
-Config/tauargus/native-version: 0.8.5
+Config/tauargus/native-version: 0.8.6
+Config/tauargus/linkage: static
