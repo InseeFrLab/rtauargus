@@ -725,6 +725,16 @@ new_engine <- function() {
       single_with_more = cmd$mod_singleton_multi,
       do_count_bounds = cmd$mod_min_freq
     )
+    # Surface a truncated run: the binding reports the subtable solves
+    # that ended on the max-time budget (engine PR #106). The pattern
+    # returned is then the best incumbent found so far, not optimal.
+    n_time_limited <- hitas_time_limited_solves(e$hitas)
+    if (n_time_limited > 0L)
+      warning("MOD suppress: the run hit its per-subtable max time ",
+              "limit in ", n_time_limited, " subtable(s); the ",
+              "returned suppression pattern is the best found so ",
+              "far. Use a larger max-time parameter in the MOD(...) ",
+              "suppress string if this was unintended.")
     res <- tauargus_set_secondary_hitas(e$tau, tab)
     if (!isTRUE(res$ok))
       stop_batch("SetSecondaryHITAS failed for table ", tab + 1L)

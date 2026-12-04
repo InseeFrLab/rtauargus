@@ -28,6 +28,15 @@ which is bundled in the package and built at install time.
 - Adds `audit_jj(jjfile)` (the CSP intervalle audit), the engine object's
   `audit(tab)` method and the `with_audit` table export; these have no
   upstream counterpart.
+- Since the engine change that surfaced the time-limit status
+  (tauargus-engine PR #106) the MOD `max-time` parameter is measured
+  in monotonic wall-clock time on every OS. On Linux and macOS the legacy engine measured process CPU time through
+  `clock()`, so a run that waits on I/O or is slowed by a busy machine
+  now reaches the limit earlier than a legacy run would.
+- A modular (MOD) run truncated by its `max-time` limit is reported to
+  the user with a warning that names the number of subtable solves that
+  hit the limit and points at the MOD `max-time` parameter. The legacy
+  engine truncated silently.
 
 ## Differences from legacy Tau-Argus results
 
