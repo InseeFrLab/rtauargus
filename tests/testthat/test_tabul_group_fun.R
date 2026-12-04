@@ -288,3 +288,334 @@ test_that("tabulate_micro_data with a multi-sheet hrc returns 26 rows ACTIVITY1/
   expect_true("ACTIVITY2" %in% names(res))
   expect_false("ACTIVITY" %in% names(res))
 })
+
+# ---------------------------------------------------------------------------
+# max_contributors
+# ---------------------------------------------------------------------------
+
+test_that("topn_max_vals returns the n largest values, padded with NA", {
+  expect_equal(rtauargus:::topn_max_vals(c(3, 1, 2), 2), c(3, 2))
+  expect_equal(rtauargus:::topn_max_vals(c(NA_real_, 5, NA_real_), 2), c(5, NA_real_))
+  expect_equal(rtauargus:::topn_max_vals(numeric(0), 3), rep(NA_real_, 3))
+  expect_equal(rtauargus:::topn_max_vals(c(7, 2, 9), 1), 9)
+  expect_equal(rtauargus:::topn_max_vals(c(1, NA_real_, 2), 3), c(2, 1, NA_real_))
+})
+
+test_that("tabul_group_dt with max_contributors=1 returns the same as before (non-regression)", {
+  res1 <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = "A",
+    pond_var = "W",
+    exten_var = c("A", "B"),
+    resp_var = "R"
+  )
+  res2 <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = "A",
+    pond_var = "W",
+    exten_var = c("A", "B"),
+    resp_var = "R",
+    max_contributors = 1
+  )
+  expect_equal(res1, res2)
+  expect_named(res1, c("A", "B", "nb_obs", "R_tot", "R_max"))
+})
+
+test_that("tabul_group_dt with max_contributors=2 adds R_sum_top2 only (no R_max)", {
+  res <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = "A",
+    pond_var = "W",
+    exten_var = c("A", "B"),
+    resp_var = "R",
+    max_contributors = 2
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top2"))
+  expect_false("R_max" %in% names(res))
+  expect_equal(nrow(res), 2L)
+  expect_equal(unclass(res$R_sum_top2), c(70, 100))
+})
+
+test_that("tabul_group_dt with max_contributors=2 and multiple response variables", {
+  res <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = "A",
+    pond_var = "W",
+    exten_var = c("A", "B"),
+    resp_var = c("R", "R2"),
+    max_contributors = 2
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R2_tot", "R_sum_top2", "R2_sum_top2"))
+  expect_false("R_max" %in% names(res))
+  expect_false("R2_max" %in% names(res))
+  expect_equal(unclass(res$R2_sum_top2), c(700, 1000))
+})
+
+test_that("tabul_group_dt with max_contributors=2 handles NA values", {
+  d <- mk_df()
+  d[3, R := NA_real_]  # 1 obs in group a1/b1 becomes NA
+  res <- rtauargus:::tabul_group_dt(
+    df = d,
+    group_var = "A",
+    pond_var = "W",
+    exten_var = c("A", "B"),
+    resp_var = "R",
+    max_contributors = 2
+  )
+  expect_equal(unclass(res$R_sum_top2), c(70, 100))
+})
+
+test_that("tabul_group_dt with invalid max_contributors throws an error", {
+  for (bad in list(0, -1, 1.5, "a", c(1, 2))) {
+    expect_error(
+      rtauargus:::tabul_group_dt(
+        df = mk_df(),
+        group_var = "A",
+        pond_var = "W",
+        exten_var = c("A", "B"),
+        resp_var = "R",
+        max_contributors = bad
+      ),
+      "max_contributors"
+    )
+  }
+})
+
+test_that("tabul_group_dt with max_contributors=3 adds R_sum_top3 only (no R_max, no R_sum_top2)", {
+  res <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = "A",
+    pond_var = "W",
+    exten_var = c("A", "B"),
+    resp_var = "R",
+    max_contributors = 3
+  )
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top3"))
+  expect_false("R_max" %in% names(res))
+  expect_false("R_sum_top2" %in% names(res))
+  expect_equal(unclass(res$R_sum_top3), c(80, 130))
+})
+
+test_that("tabulate_micro_data with max_contributors=2 adds R_sum_top2 to all margins", {
+  res <- rtauargus::tabulate_micro_data(
+    df = mk_df(),
+    cat_vars = c("A", "B"),
+    hrc_vars = NULL,
+    pond_var = "W",
+    resp_var = "R",
+    max_contributors = 2
+  )
+  expect_s3_class(res, "data.table")
+  expect_equal(nrow(res), 9L)
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top2"))
+  expect_false("R_max" %in% names(res))
+  expect_equal(unclass(res$R_sum_top2), c(70, 100, 90, 90, NA, 70, 90, NA, 110))
+})
+
+test_that("tabulate_micro_data with max_contributors=2 and hrc variables", {
+  res <- rtauargus::tabulate_micro_data(
+    df = mk_df_hrc1(),
+    cat_vars = "SIZE",
+    hrc_vars = list(ACTIVITY = c("A10", "A21")),
+    pond_var = "W",
+    resp_var = "R",
+    max_contributors = 2
+  )
+  expect_s3_class(res, "data.table")
+  expect_equal(nrow(res), 13L)
+  expect_true("R_sum_top2" %in% names(res))
+  expect_false("R_max" %in% names(res))
+  expect_equal(unclass(res[res$ACTIVITY == "Total" & res$SIZE == "Total", R_sum_top2]), 110)
+})
+
+test_that("tabulate_micro_data with invalid max_contributors throws an error", {
+  for (bad in list(0, -1, 1.5, "a", c(1, 2))) {
+    expect_error(
+      rtauargus::tabulate_micro_data(
+        df = mk_df(),
+        cat_vars = "A",
+        hrc_vars = NULL,
+        pond_var = "W",
+        resp_var = "R",
+        max_contributors = bad
+      ),
+      "max_contributors"
+    )
+  }
+})
+
+# ---------------------------------------------------------------------------
+# max_contributors - extended coverage for tabulate_micro_data
+# ---------------------------------------------------------------------------
+
+test_that("tabul_group_dt with max_contributors=3 and two responses: exact column order and values", {
+  # mk_df, group by A, weighted by W, responses R and R2.
+  #   a1: obs (R, W) = (10,1) (20,2) (50,5)
+  #        R_tot  = 10*1 + 20*2 + 50*5 = 300
+  #        R_sum_top3 = 50+20+10 = 80
+  #   a2: obs (R, W) = (30,3) (40,4) (60,6)
+  #        R_tot  = 90 + 160 + 360 = 610
+  #        R_sum_top3 = 60+40+30 = 130
+  #   R2 = R * 10, so R2_tot = R_tot * 10, etc.
+  #   Only the <R>_sum_top3 columns are produced: no <R>_max, no <R>_sum_top2.
+  res <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = "A",
+    pond_var = "W",
+    exten_var = c("A", "B"),
+    resp_var = c("R", "R2"),
+    max_contributors = 3
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(
+    res,
+    c("A", "B", "nb_obs",
+      "R_tot", "R2_tot",
+      "R_sum_top3", "R2_sum_top3")
+  )
+  expect_false("R_max" %in% names(res))
+  expect_false("R2_max" %in% names(res))
+  expect_false("R_sum_top2" %in% names(res))
+  expect_false("R2_sum_top2" %in% names(res))
+  expect_equal(nrow(res), 2L)
+  expect_equal(unclass(res$R_tot), c(300, 610))
+  expect_equal(unclass(res$R2_tot), c(3000, 6100))
+  expect_equal(unclass(res$R_sum_top3), c(80, 130))
+  expect_equal(unclass(res$R2_sum_top3), c(800, 1300))
+})
+
+test_that("tabul_group_dt with max_contributors=3 and pond_var=NULL (unweighted)", {
+  # mk_df, group by A, no weight.
+  #   a1: R = (10, 20, 50): R_tot = 80, R_sum_top3 = 50+20+10 = 80
+  #   a2: R = (30, 40, 60): R_tot = 130, R_sum_top3 = 60+40+30 = 130
+  res <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = "A",
+    pond_var = NULL,
+    exten_var = c("A", "B"),
+    resp_var = "R",
+    max_contributors = 3
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top3"))
+  expect_false("R_max" %in% names(res))
+  expect_false("R_sum_top2" %in% names(res))
+  expect_equal(nrow(res), 2L)
+  expect_equal(unclass(res$nb_obs), c(3, 3))
+  expect_equal(unclass(res$R_tot), c(80, 130))
+  expect_equal(unclass(res$R_sum_top3), c(80, 130))
+})
+
+test_that("tabul_group_dt with max_contributors=3, pond_var=NULL, crossed by A and B", {
+  # mk_df, group by c("A","B"), no weight.
+  #   a1/b1: R = (10)    -> 1 obs: R_sum_top3 = NA
+  #   a1/b2: R = (20,50) -> 2 obs: R_sum_top3 = NA (not enough obs for n = 3)
+  #   a2/b1: R = (30,60) -> 2 obs: R_sum_top3 = NA
+  #   a2/b2: R = (40)    -> 1 obs: R_sum_top3 = NA
+  res <- rtauargus:::tabul_group_dt(
+    df = mk_df(),
+    group_var = c("A", "B"),
+    pond_var = NULL,
+    exten_var = c("A", "B"),
+    resp_var = "R",
+    max_contributors = 3
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top3"))
+  expect_false("R_max" %in% names(res))
+  expect_false("R_sum_top2" %in% names(res))
+  expect_equal(nrow(res), 4L)
+  expect_equal(unclass(res$A), c("a1", "a1", "a2", "a2"))
+  expect_equal(unclass(res$B), c("b1", "b2", "b1", "b2"))
+  expect_equal(unclass(res$nb_obs), c(1, 2, 2, 1))
+  expect_true(all(is.na(res$R_sum_top3)))
+})
+
+test_that("tabulate_micro_data with max_contributors=2 and pond_var=NULL returns unweighted values on all margins", {
+  # mk_df, cat_vars c("A","B"), no weight, n=2.
+  # Margins (in the order produced by all_croisements: A, B, A+B, grand total):
+  #   A=a1 (margined B): R = (10,20,50)  -> R_sum_top2 = 70
+  #   A=a2 (margined B): R = (30,40,60)  -> R_sum_top2 = 100
+  #   B=b1 (margined A): R = (10,30,60)  -> R_sum_top2 = 90
+  #   B=b2 (margined A): R = (20,50,40)  -> R_sum_top2 = 90
+  #   a1/b1: R = (10)        -> 1 obs -> NA
+  #   a1/b2: R = (20,50)     -> 2 obs -> 70
+  #   a2/b1: R = (30,60)     -> 2 obs -> 90
+  #   a2/b2: R = (40)        -> 1 obs -> NA
+  #   Total/Total: R = (10,20,30,40,50,60) -> top2 = 60+50 = 110
+  res <- rtauargus::tabulate_micro_data(
+    df = mk_df(),
+    cat_vars = c("A", "B"),
+    hrc_vars = NULL,
+    pond_var = NULL,
+    resp_var = "R",
+    max_contributors = 2
+  )
+  expect_s3_class(res, "data.table")
+  expect_equal(nrow(res), 9L)
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top2"))
+  expect_false("R_max" %in% names(res))
+  expect_equal(unclass(res$R_sum_top2), c(70, 100, 90, 90, NA, 70, 90, NA, 110))
+})
+
+test_that("tabulate_micro_data with max_contributors=2 and a custom marge_label", {
+  # mk_df, cat_vars c("A","B"), weighted, n=2, marge_label = "ENSEMBLE".
+  # Margins (in the order produced by all_croisements: A, B, A+B, grand total):
+  #   A=a1 (B=ENSEMBLE): R = (10,20,50)  -> R_sum_top2 = 70
+  #   A=a2 (B=ENSEMBLE): R = (30,40,60)  -> R_sum_top2 = 100
+  #   B=b1 (A=ENSEMBLE): R = (10,30,60)  -> R_sum_top2 = 90
+  #   B=b2 (A=ENSEMBLE): R = (20,50,40)  -> R_sum_top2 = 90
+  #   a1/b1: R = (10)        -> 1 obs -> NA
+  #   a1/b2: R = (20,50)     -> 2 obs -> 70
+  #   a2/b1: R = (30,60)     -> 2 obs -> 90
+  #   a2/b2: R = (40)        -> 1 obs -> NA
+  #   ENSEMBLE/ENSEMBLE: R = all -> R_sum_top2 = 110
+  res <- rtauargus::tabulate_micro_data(
+    df = mk_df(),
+    cat_vars = c("A", "B"),
+    hrc_vars = NULL,
+    pond_var = "W",
+    resp_var = "R",
+    max_contributors = 2,
+    marge_label = "ENSEMBLE"
+  )
+  expect_s3_class(res, "data.table")
+  expect_equal(nrow(res), 9L)
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top2"))
+  expect_false("R_max" %in% names(res))
+  expect_equal(unclass(res$R_sum_top2), c(70, 100, 90, 90, NA, 70, 90, NA, 110))
+  # The custom margin label is applied
+  expect_true("ENSEMBLE" %in% unclass(res$A))
+  expect_true("ENSEMBLE" %in% unclass(res$B))
+  expect_equal(unclass(res[res$A == "a1" & res$B == "ENSEMBLE", R_sum_top2]), 70)
+  expect_equal(unclass(res[res$A == "ENSEMBLE" & res$B == "ENSEMBLE", R_sum_top2]), 110)
+})
+
+test_that("tabulate_micro_data with max_contributors=2 on a multi-sheet hrc", {
+  # mk_df_hrc2, cat_vars "SIZE", hrc ACTIVITY = list(c(A10,A21), c(B10,B21)), weighted, n=2.
+  # Two observations: (a1, x1, b1, y1, s1, W=1, R=10) and (a2, x1, b2, y2, s2, W=3, R=30).
+  # Every leaf cell has exactly 1 observation -> every leaf R_sum_top2 is NA.
+  # Total/Total/Total pools both obs -> top2 = 30 + 10 = 40.
+  res <- rtauargus::tabulate_micro_data(
+    df = mk_df_hrc2(),
+    cat_vars = "SIZE",
+    hrc_vars = list(ACTIVITY = list(c("A10", "A21"), c("B10", "B21"))),
+    pond_var = "W",
+    resp_var = "R",
+    max_contributors = 2
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("ACTIVITY1", "ACTIVITY2", "SIZE", "nb_obs", "R_tot", "R_sum_top2"))
+  expect_false("R_max" %in% names(res))
+  expect_equal(nrow(res), 26L)
+  expect_equal(
+    unclass(res[ACTIVITY1 == "Total" & ACTIVITY2 == "Total" & SIZE == "Total", R_sum_top2]),
+    40
+  )
+  # Leaf a1/x1/s1: 1 obs -> NA
+  expect_true(is.na(res[ACTIVITY1 == "a1" & ACTIVITY2 == "x1" & SIZE == "s1", R_sum_top2]))
+  # Leaf a2/x1/s2: 1 obs -> NA
+  expect_true(is.na(res[ACTIVITY1 == "a2" & ACTIVITY2 == "x1" & SIZE == "s2", R_sum_top2]))
+})
