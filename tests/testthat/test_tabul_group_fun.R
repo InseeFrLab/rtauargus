@@ -219,7 +219,7 @@ test_that("tabulate_micro_data without hrc (c A, B, pond W, resp R) = all_margin
     df = mk_df(),
     cat_vars = c("A", "B"),
     hrc_vars = NULL,
-    pond_var = "W",
+    weight_var = "W",
     resp_var = "R"
   )
   expect_s3_class(res, "data.table")
@@ -237,7 +237,7 @@ test_that("tabulate_micro_data without hrc (c A, resp c R R2) returns 3 multi-re
     df = mk_df(),
     cat_vars = "A",
     hrc_vars = NULL,
-    pond_var = "W",
+    weight_var = "W",
     resp_var = c("R", "R2")
   )
   expect_s3_class(res, "data.table")
@@ -256,7 +256,7 @@ test_that("tabulate_micro_data with a simple hrc (ACTIVITY) returns 13 rows", {
     df = mk_df_hrc1(),
     cat_vars = "SIZE",
     hrc_vars = list(ACTIVITY = c("A10", "A21")),
-    pond_var = "W",
+    weight_var = "W",
     resp_var = "R"
   )
   expect_s3_class(res, "data.table")
@@ -278,7 +278,7 @@ test_that("tabulate_micro_data with a multi-sheet hrc returns 26 rows ACTIVITY1/
     df = mk_df_hrc2(),
     cat_vars = "SIZE",
     hrc_vars = list(ACTIVITY = list(c("A10", "A21"), c("B10", "B21"))),
-    pond_var = "W",
+    weight_var = "W",
     resp_var = "R"
   )
   expect_s3_class(res, "data.table")
@@ -403,7 +403,7 @@ test_that("tabulate_micro_data with max_contributors=2 adds R_sum_top2 to all ma
     df = mk_df(),
     cat_vars = c("A", "B"),
     hrc_vars = NULL,
-    pond_var = "W",
+    weight_var = "W",
     resp_var = "R",
     max_contributors = 2
   )
@@ -419,7 +419,7 @@ test_that("tabulate_micro_data with max_contributors=2 and hrc variables", {
     df = mk_df_hrc1(),
     cat_vars = "SIZE",
     hrc_vars = list(ACTIVITY = c("A10", "A21")),
-    pond_var = "W",
+    weight_var = "W",
     resp_var = "R",
     max_contributors = 2
   )
@@ -437,7 +437,7 @@ test_that("tabulate_micro_data with invalid max_contributors throws an error", {
         df = mk_df(),
         cat_vars = "A",
         hrc_vars = NULL,
-        pond_var = "W",
+        weight_var = "W",
         resp_var = "R",
         max_contributors = bad
       ),
@@ -533,7 +533,7 @@ test_that("tabul_group_dt with max_contributors=3, pond_var=NULL, crossed by A a
   expect_true(all(is.na(res$R_sum_top3)))
 })
 
-test_that("tabulate_micro_data with max_contributors=2 and pond_var=NULL returns unweighted values on all margins", {
+test_that("tabulate_micro_data with max_contributors=2 and weight_var=NULL returns unweighted values on all margins", {
   # mk_df, cat_vars c("A","B"), no weight, n=2.
   # Margins (in the order produced by all_croisements: A, B, A+B, grand total):
   #   A=a1 (margined B): R = (10,20,50)  -> R_sum_top2 = 70
@@ -549,7 +549,7 @@ test_that("tabulate_micro_data with max_contributors=2 and pond_var=NULL returns
     df = mk_df(),
     cat_vars = c("A", "B"),
     hrc_vars = NULL,
-    pond_var = NULL,
+    weight_var = NULL,
     resp_var = "R",
     max_contributors = 2
   )
@@ -576,7 +576,7 @@ test_that("tabulate_micro_data with max_contributors=2 and a custom marge_label"
     df = mk_df(),
     cat_vars = c("A", "B"),
     hrc_vars = NULL,
-    pond_var = "W",
+    weight_var = "W",
     resp_var = "R",
     max_contributors = 2,
     marge_label = "ENSEMBLE"
@@ -602,7 +602,7 @@ test_that("tabulate_micro_data with max_contributors=2 on a multi-sheet hrc", {
     df = mk_df_hrc2(),
     cat_vars = "SIZE",
     hrc_vars = list(ACTIVITY = list(c("A10", "A21"), c("B10", "B21"))),
-    pond_var = "W",
+    weight_var = "W",
     resp_var = "R",
     max_contributors = 2
   )
@@ -618,4 +618,105 @@ test_that("tabulate_micro_data with max_contributors=2 on a multi-sheet hrc", {
   expect_true(is.na(res[ACTIVITY1 == "a1" & ACTIVITY2 == "x1" & SIZE == "s1", R_sum_top2]))
   # Leaf a2/x1/s2: 1 obs -> NA
   expect_true(is.na(res[ACTIVITY1 == "a2" & ACTIVITY2 == "x1" & SIZE == "s2", R_sum_top2]))
+})
+
+# ---------------------------------------------------------------------------
+# weight_var deprecation
+# ---------------------------------------------------------------------------
+
+test_that("tabulate_micro_data with pond_var works but emits a deprecation warning", {
+  res <- expect_warning(
+    rtauargus::tabulate_micro_data(
+      df = mk_df(),
+      cat_vars = c("A", "B"),
+      hrc_vars = NULL,
+      pond_var = "W",
+      resp_var = "R"
+    ),
+    class = "lifecycle_warning_deprecated"
+  )
+  # Verify the result is correct (same as the existing test)
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_max"))
+  expect_equal(nrow(res), 9L)
+  expect_equal(unclass(res$nb_obs), c(8, 13, 10, 11, 1, 7, 9, 4, 21))
+  expect_equal(unclass(res$R_tot), c(300, 610, 460, 450, 10, 290, 450, 160, 910))
+  expect_equal(unclass(res$R_max), c(50, 60, 60, 50, 10, 50, 60, 40, 60))
+})
+
+test_that("tabulate_micro_data with both pond_var and weight_var throws an error", {
+  expect_error(
+    rtauargus::tabulate_micro_data(
+      df = mk_df(),
+      cat_vars = "A",
+      hrc_vars = NULL,
+      pond_var = "W",
+      weight_var = "W",
+      resp_var = "R"
+    ),
+    "both specified"
+  )
+})
+
+test_that("tabulate_micro_data with weight_var emits no deprecation warning", {
+  res <- rtauargus::tabulate_micro_data(
+    df = mk_df(),
+    cat_vars = c("A", "B"),
+    hrc_vars = NULL,
+    weight_var = "W",
+    resp_var = "R"
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_max"))
+  expect_equal(nrow(res), 9L)
+  expect_equal(unclass(res$nb_obs), c(8, 13, 10, 11, 1, 7, 9, 4, 21))
+  expect_equal(unclass(res$R_tot), c(300, 610, 460, 450, 10, 290, 450, 160, 910))
+  expect_equal(unclass(res$R_max), c(50, 60, 60, 50, 10, 50, 60, 40, 60))
+})
+
+test_that("tabulate_micro_data with pond_var=NULL and weight_var=NULL emits no warning", {
+  res <- expect_no_warning(
+    rtauargus::tabulate_micro_data(
+      df = mk_df(),
+      cat_vars = "A",
+      hrc_vars = NULL,
+      pond_var = NULL,
+      weight_var = NULL,
+      resp_var = "R"
+    )
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "nb_obs", "R_tot", "R_max"))
+  expect_equal(nrow(res), 3L)
+  # No deprecation warning is emitted when both are NULL.
+})
+
+test_that("tabulate_micro_data with weight_var = NULL is unweighted and silent", {
+  res <- rtauargus::tabulate_micro_data(
+    df = mk_df(),
+    cat_vars = "A",
+    hrc_vars = NULL,
+    weight_var = NULL,
+    resp_var = "R"
+  )
+  expect_s3_class(res, "data.table")
+  expect_named(res, c("A", "nb_obs", "R_tot", "R_max"))
+  expect_equal(nrow(res), 3L)
+  # Unweighted values: a1 -> 3 obs, R_tot = 10 + 20 + 50 = 80
+  expect_equal(unclass(res$nb_obs), c(3, 3, 6))
+  expect_equal(unclass(res$R_tot), c(80, 130, 210))
+  expect_equal(unclass(res$R_max), c(50, 60, 60))
+})
+
+test_that("tabulate_micro_data with weight_var and max_contributors=2 works silently", {
+  res <- expect_no_warning(rtauargus::tabulate_micro_data(
+    df = mk_df(),
+    cat_vars = c("A", "B"),
+    hrc_vars = NULL,
+    weight_var = "W",
+    resp_var = "R",
+    max_contributors = 2
+  ))
+  expect_named(res, c("A", "B", "nb_obs", "R_tot", "R_sum_top2"))
+  expect_equal(unclass(res$R_sum_top2), c(70, 100, 90, 90, NA, 70, 90, NA, 110))
 })

@@ -148,7 +148,11 @@ tabul_group_all_margins <- function(
 #' @param df data.frame or data.table
 #' @param cat_vars vector of categorical variables but not hierarchical
 #' @param hrc_vars named list (name = VAR final name, value = VAR current names)
-#' @param pond_var weight (NULL if no weight is used)
+#' @param pond_var weight (NULL if no weight is used).
+#'   \lifecycle{deprecated} Use `weight_var` instead. / Poids (NULL si aucun poids n'est utilisé).
+#'   Utiliser `weight_var` à la place.
+#' @param weight_var weight (NULL if no weight is used).
+#'   \lifecycle{superseded}
 #' @param resp_var vector of response variables (NULL to only compute frequency table)
 #' @param max_contributors positive integer n. Number of largest contributors
 #'   per cell to keep, to compute the primary secret based on the NK(n, k)
@@ -182,7 +186,7 @@ tabul_group_all_margins <- function(
 #'   #categorical but not hierarchical variables
 #'   cat_vars = c("A10", "SIZE","CJ"),
 #'   #weight var
-#'   pond_var = "WEIGHT",
+#'   weight_var = "WEIGHT",
 #'   #response variable
 #'   resp_var = "TURNOVER",
 #'   # Labels of the margins
@@ -197,7 +201,7 @@ tabul_group_all_margins <- function(
 #'   cat_vars = c("SIZE","CJ"),
 #'   #categorical nested variables
 #'   hrc_vars = list(ACTIVITY = c("A10","A21")),
-#'   pond_var = "WEIGHT",
+#'   weight_var = "WEIGHT",
 #'   resp_var = c("TURNOVER","PRODUCTION"),
 #'   marge_label = "Total"
 #' )
@@ -208,7 +212,7 @@ tabul_group_all_margins <- function(
 #' res_all_dtp2 <- tabulate_micro_data(
 #'   df = indiv_dt,
 #'   cat_vars = c("SIZE","CJ"),
-#'   pond_var = "WEIGHT",
+#'   weight_var = "WEIGHT",
 #'   resp_var = "TURNOVER",
 #'   max_contributors = 2,
 #'   marge_label = "Total"
@@ -221,6 +225,7 @@ tabulate_micro_data <- function(
     cat_vars = NULL,
     hrc_vars = NULL,
     pond_var = NULL,
+    weight_var = NULL,
     resp_var = NULL,
     max_contributors = 1L,
     marge_label = "Total"
@@ -230,13 +235,30 @@ tabulate_micro_data <- function(
     stop("`max_contributors` must be a positive integer")
   }
 
+  if (!is.null(pond_var)) {
+    lifecycle::deprecate_soft(
+      when = "1.3.7",
+      what = "tabulate_micro_data(pond_var)",
+      with = "tabulate_micro_data(weight_var)",
+      details = "La variable pond_var est dépréciée, utilisez weight_var à la place. / pond_var is deprecated; please use weight_var instead."
+    )
+    if (!is.null(weight_var)) {
+      stop(
+        "`pond_var` and `weight_var` are both specified. ",
+        "Please use `weight_var` only. / Les arguments pond_var et weight_var ",
+        "ne doivent pas être utilisés ensemble. Veuillez n'utiliser que weight_var."
+      )
+    }
+  }
+  weight_var <- rlang::`%||%`(weight_var, pond_var)
+
   setDT(df)
 
   if(is.null(hrc_vars)){
     result <- tabul_group_all_margins(
       df = df,
       cat_var = cat_vars,
-      pond_var,
+      pond_var = weight_var,
       resp_var,
       max_contributors,
       marge_label
@@ -257,7 +279,7 @@ tabulate_micro_data <- function(
         res <- tabul_group_all_margins(
           df = df,
           cat_var = unname(c(hrc, cat_vars)),
-          pond_var,
+          pond_var = weight_var,
           resp_var,
           max_contributors,
           marge_label
