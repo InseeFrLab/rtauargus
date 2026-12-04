@@ -53,7 +53,7 @@ one is, from now on, encouraged.
     ``` r
     install.packages("remotes")
     remotes::install_github(
-      "InseeFrLab/rtauargus",
+      "InseeFrLab/rtauargus@v-1.3.6",
       build_vignettes = FALSE,
       upgrade = "never"
     )
