@@ -106,7 +106,7 @@ Le package _rtauargus_ peut être installé maintenant.
 Cette section explique comment effectuer une configuration minimale du package et
 comment appliquer des méthodes de suppression en une seule instruction.
 
-### Location de &tau;-Argus
+### Localisation de &tau;-Argus
 
 Lors du chargement du package, la console affiche quelques informations :
 
