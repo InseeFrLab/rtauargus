@@ -1,3 +1,31 @@
+# Affiche une seule fois par session (lors du premier appel de
+# tab_rtauargus()) un message en anglais recommandant la methode de
+# suppression OPT(1,1000) pour les tableaux de volumes (donnees de
+# magnitude). Le message n'est pas affiche au chargement du package :
+# il est visible des la premiere utilisation de tab_rtauargus().
+# Cf. echanges de l'issue #76 (fichier modifications.txt).
+inform_opt_suppress_once <- function() {
+
+  if (isTRUE(rtauargus_state$opt_suppress_msg_shown)) {
+    return(invisible())
+  }
+
+  rtauargus_state$opt_suppress_msg_shown <- TRUE
+
+  message(
+    "\n",
+    "rtauargus: when protecting tables of magnitude data (volume tables), ",
+    "it is recommended to use the OPT(1,1000) suppression method ",
+    '(i.e. suppress = "OPT(1,1000)"). ',
+    "OPT produces more accurate protection intervals than the default ",
+    "MOD(1,5,1,0,0) method, at the cost of a longer execution time. ",
+    "For frequency counts, the default method is generally sufficient.",
+    "\n"
+  )
+
+  invisible()
+}
+
 #' Protect one table by suppressing cells with Tau-Argus
 #'
 #' The function prepares all the files needed by Tau-Argus and launches the
@@ -132,6 +160,10 @@ tab_rtauargus <- function(
     split_limit = NULL,
     ...
 ){
+
+  # message recommandant OPT(1,1000) pour les tableaux de volumes,
+  # affiche une seule fois par session (cf. issue #76)
+  inform_opt_suppress_once()
 
   .dots <- list(...)
 

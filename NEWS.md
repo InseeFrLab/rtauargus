@@ -35,6 +35,10 @@ editor_options:
     if the file does not exist or is a folder (`check = FALSE` to store
     it anyway), and if `TAUARGUS_EXE` points to a missing file, the
     automatic search is used instead, with a message.
+- `tab_rtauargus()`: a message is now displayed once per session, on the
+  first call of the function, recommending the `OPT(1,1000)` suppression
+  method for tables of magnitude data (volume tables). The default
+  suppression method remains `MOD(1,5,1,0,0)`.
 - Fixed various typos in the documentation and function docstrings.
 
 ## rtauargus 1.3.6
