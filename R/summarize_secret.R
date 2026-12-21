@@ -61,6 +61,11 @@ summarize_secret <- function(res_tau, var = NULL, secret_var = "is_secret_prim")
 
     }
 
+    # Remove names from var if it is a named vector.
+    if (!is.null(var) && !is.null(names(var))) {
+      var <- unname(var)
+    }
+
     if( ! secret_var %in% names(res_tau) ){
 
       stop("The primary secret variable has to be present in the data.frame")
