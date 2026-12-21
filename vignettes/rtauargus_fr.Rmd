@@ -34,7 +34,7 @@ Le package _rtauargus_ offre une interface **R** pour **&tau;-Argus**.
 Il permet de :
 
 - créer des input (fichiers asc, tab et rda) à partir de données R ;
-- de générer la séquence d'instructions à exécuter en mode batch (fichier arb) ;
+- générer la séquence d'instructions à exécuter en mode batch (fichier arb) ;
 - lancer un batch &tau;-Argus ;
 - récupérer les résultats dans R.
 
@@ -43,11 +43,11 @@ La syntaxe de certains des arguments correspond étroitement à la syntaxe _batc
 multiplier les arguments des fonctions. Le package pourra également s'adapter
 plus facilement aux éventuelles modifications du logiciel (nouveaux
 algorithmes disponibles, options supplémentaires...).
-Les règles de syntaxes d'écriture du batch sont détaillés dans le manuel de référence de &tau;-Argus et sont égalements précisées dans la vignette *options_safety_rules*.
+Les règles de syntaxes d'écriture du batch sont détaillées dans le manuel de référence de &tau;-Argus et sont également précisées dans la vignette *options_safety_rules*.
 
 > Le package a été développé sur la base de versions open source de &tau;-Argus (versions 4.2 et supérieures), en particulier la dernière version disponible au moment du développement (4.2.3).
 >
-> Il n'est pas compatible avec la version 3.5.**_.
+> Il n'est pas compatible avec la version 3.5.
 
 ### But de ce document
 
@@ -80,16 +80,16 @@ _rtauargus_ nécessite quelques autres packages R. Voici les dépendances à ins
 
 
 ```
-• purrr (>= 0.2)
-• dplyr (>= 0.7)
-• tidyr
-• data.table
+• purrr (>= 0.2),
+• dplyr (>= 0.7),
+• tidyr,
+• data.table,
 • gdata,
-• stringr
-• rlang
-• zoo
-• sdcHierarchies
-• igraph
+• stringr,
+• rlang,
+• zoo,
+• sdcHierarchies,
+• igraph,
 • lifecycle
 ```
 Le package _rtauargus_ peut être installé maintenant.
@@ -106,7 +106,7 @@ Le package _rtauargus_ peut être installé maintenant.
 Cette section explique comment effectuer une configuration minimale du package et
 comment appliquer des méthodes de suppression en une seule instruction.
 
-### Location de &tau;-Argus
+### Localisation de &tau;-Argus
 
 Lors du chargement du package, la console affiche quelques informations :
 
@@ -119,6 +119,7 @@ En particulier, elle indique l'emplacement du logiciel &tau;-Argus, lu dans la
 variable d'environnement `TAUARGUS_EXE`. Pour le définir une fois pour toutes (il
 est enregistré dans le fichier `.Renviron` et utilisé dans toutes les sessions R
 futures) :
+
 
 ``` r
 set_tauargus_exe("C:/path/to/TauArgus/TauArgus.exe", install = TRUE)
@@ -147,11 +148,11 @@ En s'abstrayant complètement du fonctionnement interne de &tau;-Argus, elle per
 - `secret_var` ou `safety_rules` : la manière d'appliquer la suppression primaire (expliqué plus tard)
 - `totcode` : le code pour le total de chaque variable explicative dans `tabular`.
 
-Tous les arguments et leurs options par défaut seront détaillés ( où ?).
+Tous les arguments et leurs options par défaut seront détaillés (où ?).
 
 #### Exemple minimal
 
-Pour la présentation un tableau fictif sera utilisé :
+Pour la présentation, un tableau fictif sera utilisé :
 
 
 
@@ -200,9 +201,12 @@ ex1 <- tab_rtauargus(
   maxscore = "MAX",
   totcode = c(ACTIVITY="Total",SIZE="Total")
 )
-#> Start of batch procedure; file: Z:\rtauargus\vignettes\tauargus_files\ex1\ex1.arb
-#> <OPENTABLEDATA> "Z:\rtauargus\vignettes\tauargus_files\ex1\ex1.tab"
-#> <OPENMETADATA> "Z:\rtauargus\vignettes\tauargus_files\ex1\ex1.rda"
+#> 
+#> rtauargus: when protecting tables of magnitude data (volume tables), it is recommended to use the OPT(1,1000) suppression method (i.e. suppress = "OPT(1,1000)"). OPT produces more accurate protection intervals than the default MOD(1,5,1,0,0) method, at the cost of a longer execution time. For frequency counts, the default method is generally sufficient.
+#> Tau-Argus could not be found. Please select the TauArgus.exe file in the window that opens.
+#> Start of batch procedure; file: Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.arb
+#> <OPENTABLEDATA> "Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.tab"
+#> <OPENMETADATA> "Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.rda"
 #> <SPECIFYTABLE> "ACTIVITY""SIZE"|"VAL"||
 #> <SAFETYRULE> FREQ(3,10)|NK(1,85)
 #> <READTABLE> 1
@@ -211,24 +215,24 @@ ex1 <- tab_rtauargus(
 #> Start of the modular protection for table ACTIVITY x SIZE | VAL
 #> End of modular protection. Time used 0 seconds
 #>                    Number of suppressions: 2
-#> <WRITETABLE> (1,4,,"Z:\rtauargus\vignettes\tauargus_files\ex1\ex1.csv")
+#> <WRITETABLE> (1,4,,"Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.csv")
 #> Table: ACTIVITY x SIZE | VAL has been written
-#>                    Output file name: Z:\rtauargus\vignettes\tauargus_files\ex1\ex1.csv
+#>                    Output file name: Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.csv
 #> End of TauArgus run
 ```
 
 Par défaut, la fonction affiche dans la console le contenu du journal de bord dans lequel
 l'utilisateur peut lire toutes les étapes exécutées par &tau;-Argus. Ceci peut être récupéré dans le fichier logbook.txt. Avec `verbose = FALSE`, les étapes seront seulement conservées dans le journal.
 
-Par défaut, la fonction renvoie le tableau fournit en entrée avec une variable de plus
+Par défaut, la fonction renvoie le tableau fourni en entrée avec une variable de plus
 appelée `Status`, issue directement de &tau;-Argus et décrivant le statut de
 chaque cellule comme suit :
 
--`A` : cellule en secret primaire en raison de la règle de fréquence ;
--`B` : cellule en secret primaire en raison de la règle de dominance (1er contributeur) ;
--`C` : cellule en secret primaire en raison de la règle de dominance(plus de contributeurs dans le cas où n>1) ;
--`D` : cellule en secret secondaire ;
--`V` : cellules valides - pas besoin de masquer.
+- `A` : cellule en secret primaire en raison de la règle de fréquence ;
+- `B` : cellule en secret primaire en raison de la règle de dominance (1er contributeur) ;
+- `C` : cellule en secret primaire en raison de la règle de dominance (plus de contributeurs dans le cas où n>1) ;
+- `D` : cellule en secret secondaire ;
+- `V` : cellules valides - pas besoin de masquer.
 
 
 ``` r
@@ -277,13 +281,13 @@ head(turnover_act_size)
 
 La signification de chaque variable est la suivante :
 
--`ACTIVITY` : secteur d'activité, variables hiérarchiques à trois niveaux décrites
+- `ACTIVITY` : secteur d'activité, variables hiérarchiques à trois niveaux décrites
 dans l'ensemble de données `activity_corr_table`. La racine est notée "Total" ;
--`SIZE` : taille des entreprises (Nombre d'employés dans trois modalités
+- `SIZE` : taille des entreprises (Nombre d'employés dans trois modalités
 + la marge "Total") ;
--`N_OBS` : Fréquence, nombre d'entreprises ;
--`TOT` : valeur du chiffre d'affaires en euros ;
--`MAX` : chiffre d'affaires de l'entreprise qui contribue le plus à la cellule.
+- `N_OBS` : Fréquence, nombre d'entreprises ;
+- `TOT` : valeur du chiffre d'affaires en euros ;
+- `MAX` : chiffre d'affaires de l'entreprise qui contribue le plus à la cellule.
 
 ##### Fichier hiérarchique
 
@@ -336,8 +340,8 @@ turnover_act_size <- turnover_act_size %>%
 
 Deux arguments doivent être ajoutés à la fonction `tab_rtauargus()` :
 
--`secret_var`, indiquant le nom de la variable dans `tabular` qui renseigne le secret primaire ;
--`hrc`, indiquant le nom du fichier hiérarchique à utiliser pour la variable `ACTIVITY`.
+- `secret_var`, indiquant le nom de la variable dans `tabular` qui renseigne le secret primaire ;
+- `hrc`, indiquant le nom du fichier hiérarchique à utiliser pour la variable `ACTIVITY`.
 
 Puisque le secret primaire a été spécifié, il n'est pas nécessaire d'utiliser les arguments,
 `safety_rules` et `maxscore`. Le premier est fixé par défaut à "MAN(10)", afin d'appliquer un intervalle de protection à 10%.
@@ -387,7 +391,7 @@ table(ex2$Status)
 #>  77  64 273
 ```
 
-Comme on peut le voir dans les résultats du `table()`,dans la sortie produite par &tau;-Argus tous les secrets primaires ont le statut "B".
+Comme on peut le voir dans les résultats du `table()`, dans la sortie produite par &tau;-Argus tous les secrets primaires ont le statut "B".
 Pour corriger cela, nous pouvons faire :
 
 
@@ -408,7 +412,7 @@ ex2 %>%
 ```
 
 
-### Protéger plusieurs tableaux en même temps, avec la fonction `tab_muli_manager()`.
+### Protéger plusieurs tableaux en même temps, avec la fonction `tab_multi_manager()`.
 
 La fonction `tab_multi_manager()` permet de traiter un ensemble de tableaux (liés ou non).
 C'est un processus itératif, qui effectue la pose de secret secondaire d'un tableau à la fois et qui s'assure que les cellules communes ont le même statut. Lorsqu'une cellule commune est concernée par le secret secondaire, elle répercute le secret sur chaque tableau qui partage cette cellule commune. Le processus se termine lorsque le secret secondaire est cohérent pour tous les tableaux. Voir plus de détails dans les vignettes *Gérer la protection des tableaux liés*.
@@ -484,15 +488,13 @@ ex3 <- tab_multi_manager(
   secret_var = "is_secret_prim",
   totcode =  "Total"
 )
-#> --- Current table to treat:  act_size ---
-#> --- Current table to treat:  act_cj ---
-#> --- Current table to treat:  act_size ---
+#> --- Current table to treat: act_size | loop iter : 1 ---            --- Current table to treat: act_cj | loop iter : 2 ---            --- Current table to treat: act_size | loop iter : 3 ---
 ```
 
 Par défaut, la fonction utilise un wrapper de la fonction `tab_rtauargus()`, appelé `tab_rtauargus2()`, pour appliquer le secret secondaire avec &tau;-Argus. De nombreux paramètres par défaut sont définis. En particulier :
 
 - Intervalle de protection fixé à 10 ;
-- Méthode de suppression fixée à "MOD(1,5,1,0,0) ;
+- Méthode de suppression fixée à "MOD(1,5,1,0,0)" ;
 - Output au format csv.
 
 Lors de son exécution, la fonction affiche à chaque itération quel tableau est traité.
@@ -502,12 +504,12 @@ de la fonction `tab_multi_manager()`.
 
 #### Détail de la vignette
 
-- Authors: **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>** & **<a href="mailto:nathanael.rastout@insee.fr">Nathanael Rastout</a>**
-- Last update: **17/02/2025**
-- Version of rtauargus used: **1.2.999**
-- Version of &tau;-Argus used : **TauArgus 4.2.3**
-- R version used :  **4.3.3**
+- Auteurs : **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>** & **<a href="mailto:nathanael.rastout@insee.fr">Nathanael Rastout</a>**
+- Dernière mise à jour : **21/12/2026**
+- Version de rtauargus utilisée : **1.3.7**
+- Version de &tau;-Argus utilisée : **TauArgus 4.2.3**
+- Version de R utilisée :  **4.5.3**
 
 <p style="text-align: right">
-  <a href="#TOC" title="Back to summary">summary &uarr;</a>
+  <a href="#TOC" title="Retour sommaire">sommaire &uarr;</a>
 </p>
