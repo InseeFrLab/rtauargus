@@ -185,7 +185,7 @@ unquote <- function(s) sub("^[\"'](.+)[\"']$", "\\1", s)
 #' The location of the TauArgus.exe program is defined globally when
 #' loading the package, from the `TAUARGUS_EXE` environment variable (see
 #' [set_tauargus_exe()]) or the `rtauargus.tauargus_exe` option. In fact, the argument `tauargus_exe` will not
-#' normally not have to be specified (except to override the global option the
+#' normally have to be specified (except to override the global option the
 #' time of the execution of the function).
 #'
 #' Checks are made before the actual launching of Tau-Argus:
@@ -213,7 +213,7 @@ unquote <- function(s) sub("^[\"'](.+)[\"']$", "\\1", s)
 #' @param arb_filename name of the batch file to execute. \cr
 #' (nom du fichier batch à exécuter.)
 #' @param is_tabular boolean, if the data is already tabulated or not \cr
-#' (booléen, si les données sont déja tabulées ou non)
+#' (booléen, si les données sont déjà tabulées ou non)
 #' @param missing_dir what to do if the folders where the results will be written
 #' results do not exist ("stop" to trigger an error, "create" to
 #' create the missing folders). \cr
@@ -225,7 +225,7 @@ unquote <- function(s) sub("^[\"'](.+)[\"']$", "\\1", s)
 #' @param logbook name of the file where the error log is saved.
 #' If NULL, a "logbook.txt" file will be saved in the working directory). \cr
 #' (nom du fichier où est enregistré le journal d'erreurs.
-#' Si NULL, le fichier "logbook.txt" sera suavegardé sur le répertoire de travail.)
+#' Si NULL, le fichier "logbook.txt" sera sauvegardé sur le répertoire de travail.)
 #' @param show_batch_console to display the batch progress in the
 #' console. \cr
 #' (pour afficher le déroulement du batch dans la

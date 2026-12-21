@@ -91,7 +91,7 @@ write_rda <- function(info_vars) {
 #' @param decimals minimum number of decimals to display (see section 'Number of
 #' decimals').
 #' (nombre minimal de décimales à afficher (voir section 'Number of
-#' of decimals').)
+#' decimals').)
 #' @param hrc information about the hierarchical variables (see section
 #' 'Hierarchical variables'). \cr
 #' (informations sur les variables hiérarchiques (voir section
@@ -192,8 +192,8 @@ write_rda <- function(info_vars) {
 #' hierleadstring that `write_hrc()` uses are those declared in
 #' `micro_asc_rda()`.
 #'
-#' *Example :* `c(A38 = "A38 > A21 > A10")` *(number of spaces
-#' any before and after the ">")*
+#' *Example :* `c(A38 = "A38 > A21 > A10")` *(any number of spaces
+#' before and after the ">")*
 #'
 #' The last two methods require the creation of a temporary file.
 #' For a reusable hrc file, it is necessary to create it beforehand
@@ -210,7 +210,7 @@ write_rda <- function(info_vars) {
 #' hiérarchiques.
 #'
 #' Pour définir une hiérarchie basée sur les positions des caractères
-#' (**hierlevels**), passer une suite de nombre entiers séparés par des
+#' (**hierlevels**), passer une suite de nombres entiers séparés par des
 #' espaces.
 #'
 #' Si la hiérarchie est définie dans un fichier hrc à part
@@ -241,7 +241,7 @@ write_rda <- function(info_vars) {
 #' The parameter `decimals` indicates the minimum number of decimals to
 #' appear in the output file (whatever the number of decimals
 #' actually present in `microdata`). It applies to all
-#' real variables (double) but not to integer variables (integer). For
+#' real variables (double) but not to integer variables (integer). To
 #' add zeros to an integer variable, convert it with `as.double`
 #' beforehand.
 #'

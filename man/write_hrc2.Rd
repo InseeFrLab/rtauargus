@@ -47,12 +47,12 @@ des problèmes dans l'exécution de Tau-Argus}
 
 \item{add_char}{character If adjust_unique_roots is TRUE add_char is the string that will
 be used to create fictional roots, be sure that this string does not create
-duplicates.The string will be paste at the beginning of a unique root
+duplicates. The string will be pasted at the beginning of a unique root
 default = "ZZZ" \cr
 character Si adjust_unique_roots est TRUE add_char est l'élément qui sera
-utilisé afin de créer des feuilles fictives, il faut être sur que cela
-ne crée pas de doublons dans la hiérarchie.La chaine de caractère sera
-ajouté au début d'une feuille unique. Par défaut : "ZZZ"}
+utilisé afin de créer des feuilles fictives, il faut être sûr que cela
+ne crée pas de doublons dans la hiérarchie. La chaîne de caractères sera
+ajoutée au début d'une feuille unique. Par défaut : "ZZZ"}
 }
 \value{
 Invisible. Path to the written .hrc file.
@@ -61,14 +61,14 @@ Chemin vers le fichier .hrc.
 }
 \description{
 Creates a .hrc hierarchy from a correspondence table. \cr
-Ecrit une hiérarchie .hrc à partir d'une table de correspondance.
+Écrit une hiérarchie .hrc à partir d'une table de correspondance.
 }
 \details{
 Creates a .hrc hierarchy file adapted to tau-Argus from a
 correspondence table fully describing it. By default, lines are sorted
 alphabetically so as to regroup identical levels.
 
-Ecrit un fichier de hiérarchie .hrc lisible par tau-Argus à
+Écrit un fichier de hiérarchie .hrc lisible par tau-Argus à
 partir d'une table de correspondance la décrivant complètement. Par défaut,
 les lignes du tableau seront triées afin de regrouper les niveaux de
 hiérarchie identiques.
@@ -76,12 +76,12 @@ hiérarchie identiques.
 \section{Details about correspondence table & .hrc}{
 
 Hierarchy files read by tau-Argus are expected to follow a strict pattern.
-This function mimicks some of its rigidities.
+This function mimics some of its rigidities.
 \cr
 
 1 \strong{Ideal case}
 
-Here is how a correspondence table is assumed to look like:
+Here is what a correspondence table is assumed to look like:
 
 \tabular{lll}{
 \strong{type} \tab \strong{details} \cr
@@ -101,7 +101,7 @@ case, please reorder columns by hand.\cr
 
 Hierarchy must be well-nested : fine levels must systematically be nested
 into unique higher levels. If this is not compatible with your situation,
-you will have to split it in different hierarchies and insure common cells
+you will have to split it in different hierarchies and ensure common cells
 are correctly protected (seek further documentation or help if needed).
 \cr
 
@@ -109,7 +109,7 @@ are correctly protected (seek further documentation or help if needed).
 
 The write_hrc2 function has to be preferably used without any NAs in your
 correspondence table. In presence of NAs, the \strong{sort} argument
-has to be to FALSE. Indeed, NAs would be sorted together and, thus,
+has to be set to FALSE. Indeed, NAs would be sorted together and, thus,
 be separated from their expected place in the hierarchy.
 
 Below, we introduce two common cases where correspondence tables could have
@@ -139,7 +139,7 @@ any problem, if \strong{sort=FALSE} is set.
 
 2.2 \emph{Non-uniform hierarchies}\cr
 Hierarchies with non-uniform depth happen when some levels are not detailed
-to the  lowest detail, creating NAs.
+to the lowest detail, creating NAs.
 
 \tabular{lll}{
 \strong{type} \tab \strong{details} \cr
@@ -151,7 +151,7 @@ other  \tab blackhole  \cr
 other  \tab pulsar     \cr
 }
 
-Processing such a file will generate an error with the following messages:
+Processing such a file will generate an error with the following message:
 \emph{Missing values on the last column of the correspondence table is not allowed.
 If relevant, you could fill in with the value of the previous column}
 }
@@ -164,7 +164,7 @@ rigidités sont reproduites par cette fonction.
 
 1 \strong{Cas idéal}
 
-Voici l'aspect général que devrait avoir une table de correspondance :
+Voici l'aspect général qu'une table de correspondance devrait avoir :
 
 \tabular{lll}{
 \strong{type} \tab \strong{details} \cr
@@ -196,7 +196,7 @@ ou chercher de l'aide).
 La fonction write_hrc2 doit être utilisée de préférence sans aucun NA dans votre
 table de correspondance. En présence de NAs, l'argument \strong{sort}
 doit être à FALSE. En effet, les NAs seraient triés ensemble et, donc,
-être séparées de leur place attendue dans la hiérarchie.
+être séparés de leur place attendue dans la hiérarchie.
 
 Ci-dessous, nous présentons deux cas courants où les tables de correspondance
 pourraient avoir NAs. Le premier cas est pris en charge par la fonction,
@@ -206,7 +206,7 @@ Soyez prudent lorsque vous manipulez des NA et vérifiez soigneusement
 le fichier .hrc résultant ou envisagez de remplir les NAs à l'avance.
 
 2.1 \emph{Hiérarchies creuses} \cr
-Une hiérarchie est creuse si des NAs sont insérées au lieu de répéter un
+Une hiérarchie est creuse si des NAs sont insérés au lieu de répéter un
 niveau donné verticalement.
 
 \tabular{lll}{
@@ -239,7 +239,7 @@ other  \tab blackhole  \cr
 other  \tab pulsar     \cr
 }
 
-Le traitement d'un tel fichier générera une erreur avec les messages suivants :
+Le traitement d'un tel fichier générera une erreur avec le message suivant :
 \emph{Missing values on the last column of the correspondence table is not allowed.
 If relevant, you could fill in with the value of the previous column}
 }

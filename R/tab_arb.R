@@ -135,12 +135,11 @@ tab_apriori_batch <- function(hst_names, sep, ignore_err = 0 , exp_triv = 0) {
 #' Explanatory vars in a vector
 #' Example : `c("CJ", "A21")` for the tabular `CJ` x `A21` \cr
 #' ( variables catégorielles, sous forme de vecteur.
-#' Exemple : `c("CJ", "A21")` pour le premier
-#' Pour un tableau croisant `CJ` x `A21`)
+#' Exemple : `c("CJ", "A21")` pour le tableau croisant `CJ` x `A21`)
 #' @param value Colname for response variable in the tabular
 #' `"<freq>"`. For frequency table \cr
 #' (Nom de la variable de réponse dans le tableau
-#' `"<freq>"`. Permet de tariter les tableaux de fréquence)
+#' `"<freq>"`. Permet de traiter les tableaux de fréquence)
 #' @param safety_rules
 #' Rules for primary suppression with Argus syntax, if the primary suppression
 #' has been dealt with an apriori file specify manual safety range :"MAN(10)"

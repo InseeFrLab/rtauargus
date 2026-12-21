@@ -31,7 +31,7 @@ knitr::opts_knit$set(root.dir = getwd())
 
 Les algorithmes de pose du secret secondaire tels qu'Optimal ou Modular implémentés
 dans `Tau-Argus` reposent sur un programme d'optimisation sous contraintes. Le
-nombre de ces constraintes devient très difficile à gérer - du moins dans un temps
+nombre de ces contraintes devient très difficile à gérer - du moins dans un temps
 raisonnable - pour `Tau-Argus`. La pose du secret
 sur un tableau à 5 dimensions directement avec `Tau-Argus` est impossible et les résultats
 fournis par le logiciel lors du traitement d'un tableau de 4 dimensions sont
@@ -50,7 +50,7 @@ la dimension d'un tableau de 4 ou 5 dimensions en construisant un certain nombre
 de tableaux liés de 3 dimensions chacun. Ces tableaux contiennent exactement les
 mêmes cellules que le tableau original. Puis, la fonction `tab_multi_manager` est
 appelée pour organiser la pose du secret sur l'ensemble de ces tableaux.
-`A la fin du processus, on récupère la table de départ - avec ses dimensions
+À la fin du processus, on récupère la table de départ - avec ses dimensions
 originales - augmentée des informations sur le secret secondaire.
 
 Ainsi, point important à retenir, la pose du secret secondaire est toujours
@@ -106,12 +106,12 @@ variable `SEX__AGE` parfaitement hiérarchique. Le premier rassemble les modalit
 `Total_Ensemble`, `Total_Adulte` et `Total_Enfant`, le second
 `Total_Ensemble`, `Femme_Ensemble` et `Homme_Ensemble`.
 
-Cet exemple est le plus simple qu'il soit: en fusionnant deux variables
+Cet exemple est le plus simple qu'il soit : en fusionnant deux variables
 non hiérarchiques, on est amené à générer deux sous-tableaux.
 
 Lorsque l'une des variables fusionnées est elle-même hiérarchique,
 la construction des sous-tableaux s'appuie sur les différents sous-totaux
-présents dans la hiérarchie, comme indiqué dans la figure ci-dessous:
+présents dans la hiérarchie, comme indiqué dans la figure ci-dessous :
 
 <div style="text-align: center;">
   <img src="GEO.png" alt="hierarchie" width="375" height="150">
@@ -130,7 +130,7 @@ de 3 dimensions, l'utilisateur doit activer l'argument `split_tab` en le passant
 à passer cet argument à `FALSE` s'il souhaite qu'un tableau à 4 dimensions soit
 traité directement par `Tau-Argus`.
 
-L'argument `nb_tab_option` permet de préciser la façon dont le tableau est découpé:
+L'argument `nb_tab_option` permet de préciser la façon dont le tableau est découpé :
 
 - L'option `"min"` consiste à construire le minimum de tables à 3 dimensions
 lors de la fusion. Ce sont donc des variables non hiérarchiques qui seront
@@ -140,7 +140,7 @@ lors de la fusion. Ce sont donc des variables hiérarchiques qui seront
 fusionnées en priorité. Cette option est intéressante pour réduire la taille
 des sous-tableaux produits et donc augmenter les chances que `Tau-Argus` puisse
 les traiter. L'inconvénient de cette option est qu'elle peut générer un très
-grand nombre de tableaux, nombre dépendant du nombre de noeuds dans les hiérarchies.
+grand nombre de tableaux, nombre dépendant du nombre de nœuds dans les hiérarchies.
 - L'option `"smart"` va chercher à construire le minimum de tables à 3 dimensions
 tout en cherchant à respecter une limite de taille (nombre de lignes) pour les
 sous-tableaux construits. Cette limite est fixée par l'argument `limit`. Par
@@ -157,7 +157,7 @@ possible de sous-tableaux liés. Il peut être intéressant à utiliser si la ta
 de départ contient un nombre de lignes raisonnables,
 c'est-à-dire si chaque dimension n'est pas trop ventilée.
 - L'argument `nb_tab = "max"` créant le plus de tableaux possibles engendrera
-nécessairement le plus de secret, mais elle pourra aussi convenir quand les
+nécessairement le plus de secret, mais il pourra aussi convenir quand les
 tableaux d'origine sont très longs et nécessitent d'être beaucoup découpés pour
 que la pose du secret soit possible avec `Tau-Argus`.
 
@@ -320,15 +320,15 @@ tableau original et de la façon dont les sous-tableaux vont être construits.
 
 ## Détail de la vignette
 
-- Authors: **<a> Wistan Pomel </a>** & **<a> Andre-Raymond Socard </a>** &
+- Auteurs : **<a> Wistan Pomel </a>** & **<a> Andre-Raymond Socard </a>** &
 **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>** &
 **<a>Nathanael Rastout</a>**
-- Last update: **`r format(Sys.time(), "%d/%m/%Y")`**
-- Version of rtauargus used: **`r packageVersion("rtauargus")`**
-- Version of &tau;-Argus used : **TauArgus 4.2.3**
-- R version used :  **`r packageVersion("base")`**
+- Dernière mise à jour : **`r format(Sys.time(), "%d/%m/%Y")`**
+- Version de rtauargus utilisée : **`r packageVersion("rtauargus")`**
+- Version de &tau;-Argus utilisée : **TauArgus 4.2.3**
+- Version de R utilisée :  **`r packageVersion("base")`**
 
   <p style="text-align: right">
-  <a href="#TOC" title="Back to summary">summary &uarr;</a>
+  <a href="#TOC" title="Retour sommaire">sommaire &uarr;</a>
   </p>
 

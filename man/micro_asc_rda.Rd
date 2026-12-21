@@ -42,7 +42,7 @@ un fichier temporaire.)}
 \item{decimals}{minimum number of decimals to display (see section 'Number of
 decimals').
 (nombre minimal de décimales à afficher (voir section 'Number of
-of decimals').)}
+decimals').)}
 
 \item{hrc}{information about the hierarchical variables (see section
 'Hierarchical variables'). \cr
@@ -168,8 +168,8 @@ hierarchy separated by ">". In this case, the microdata and
 hierleadstring that \code{write_hrc()} uses are those declared in
 \code{micro_asc_rda()}.
 
-\emph{Example :} \code{c(A38 = "A38 > A21 > A10")} \emph{(number of spaces
-any before and after the ">")}
+\emph{Example :} \code{c(A38 = "A38 > A21 > A10")} \emph{(any number of spaces
+before and after the ">")}
 
 The last two methods require the creation of a temporary file.
 For a reusable hrc file, it is necessary to create it beforehand
@@ -186,7 +186,7 @@ d'accepter plusieurs façons de spécifier les valeurs associées aux variables
 hiérarchiques.
 
 Pour définir une hiérarchie basée sur les positions des caractères
-(\strong{hierlevels}), passer une suite de nombre entiers séparés par des
+(\strong{hierlevels}), passer une suite de nombres entiers séparés par des
 espaces.
 
 Si la hiérarchie est définie dans un fichier hrc à part
@@ -219,7 +219,7 @@ soient nommés (avec le nom de la variable), même s'il n'y a qu'un seul
 The parameter \code{decimals} indicates the minimum number of decimals to
 appear in the output file (whatever the number of decimals
 actually present in \code{microdata}). It applies to all
-real variables (double) but not to integer variables (integer). For
+real variables (double) but not to integer variables (integer). To
 add zeros to an integer variable, convert it with \code{as.double}
 beforehand.
 

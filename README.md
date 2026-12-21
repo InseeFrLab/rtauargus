@@ -190,7 +190,7 @@ be accessible from the workstation. The download of τ-Argus is done on
 the [dedicated page](https://github.com/sdcTools/tauargus/releases) of
 the *sdcTools* git repository.
 
-*\_*The package was developed on the basis of open source versions of
+***The package was developed on the basis of open source versions of
 τ-Argus (versions 4.2 and above), in particular the version used for
 this version is τ-Argus 4.2.3. It is not compatible with version
-3.5.*
+3.5.***

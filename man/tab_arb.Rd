@@ -39,13 +39,12 @@ pour la syntaxe. Exemple : hst_filename = "path_to_file/apriori.hst")}
 \item{explanatory_vars}{Explanatory vars in a vector
 Example : \code{c("CJ", "A21")} for the tabular \code{CJ} x \code{A21} \cr
 ( variables catégorielles, sous forme de vecteur.
-Exemple : \code{c("CJ", "A21")} pour le premier
-Pour un tableau croisant \code{CJ} x \code{A21})}
+Exemple : \code{c("CJ", "A21")} pour le tableau croisant \code{CJ} x \code{A21})}
 
 \item{value}{Colname for response variable in the tabular
 \code{"<freq>"}. For frequency table \cr
 (Nom de la variable de réponse dans le tableau
-\code{"<freq>"}. Permet de tariter les tableaux de fréquence)}
+\code{"<freq>"}. Permet de traiter les tableaux de fréquence)}
 
 \item{safety_rules}{Rules for primary suppression with Argus syntax, if the primary suppression
 has been dealt with an apriori file specify manual safety range :"MAN(10)"
@@ -60,7 +59,7 @@ parameters for it.\cr
 (syntaxe batch de Tau-Argus), ainsi que les potentiels paramètres associés)}
 
 \item{separator}{Character used as separator in the .tab file. \cr
-(Caractère utilisé en tant que separateur dans le fichier .tab)}
+(Caractère utilisé en tant que séparateur dans le fichier .tab)}
 
 \item{output_names}{output file name\cr
 (nom du fichier en sortie.)}

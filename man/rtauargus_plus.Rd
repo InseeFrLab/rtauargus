@@ -88,7 +88,7 @@ group.
 The results are then aggregated into a single list, as if Tau-Argus
 had been called only once.
 
-Modifying \code{grp_size} will not change the result, only the time
+Modifying \code{grp_size} will not change the result, only the
 execution time. A value around 5 (default) seems to be a good compromise
 between reading too large asc files and calling Tau-Argus too often.
 It can be adjusted according to the number of
@@ -120,7 +120,7 @@ variables communes à l'intérieur de chaque groupe de tabulations.)
 In return for the speed of execution, the crossings must have the
 same characteristics (same primary secret rules, same secondary secret method,
 same weighting variable, etc.). The parameters
-\code{safety_rules}, \code{supress}, ..., must therefore contain a
+\code{safety_rules}, \code{suppress}, ..., must therefore contain a
 unique value.
 
 Moreover, it is not possible to specify \code{asc_filename},
@@ -137,7 +137,7 @@ within each group of tabs. \cr
 (En contrepartie de la vitesse d'exécution, les croisements doivent avoir les
 mêmes caractéristiques (mêmes règles de secret primaire, même méthode de
 secret secondaire, même variable de pondération, etc.). Les paramètres
-\code{safety_rules}, \code{supress}, ..., doivent donc contenir une valeur
+\code{safety_rules}, \code{suppress}, ..., doivent donc contenir une valeur
 unique.
 
 De plus, il n'est pas possible de spécifier \code{asc_filename},

@@ -62,19 +62,19 @@ attribuer la valeur de \code{rtauargus.totcode}.)}
 (Nom de la colonne contenant les effectifs pour une cellule)}
 
 \item{secret_var}{Name of the boolean variable which specifies the secret, primary or not :
-equal to "TRUE" if a cell is concerned by the secret,"FALSE" otherwise.
-will  be exported in the apriori file. \cr
-(Variable indiquant le secret  de type booléen:
+equal to "TRUE" if a cell is concerned by the secret, "FALSE" otherwise.
+will be exported in the apriori file. \cr
+(Variable indiquant le secret de type booléen :
 prend la valeur "TRUE" quand les cellules du tableau doivent être masquées
 "FALSE" sinon. Permet de créer un fichier d'apriori)}
 
-\item{cost_var}{Numeric variable allow to change the cost suppression of a cell
+\item{cost_var}{Numeric variable that allows changing the cost of suppression of a cell
 for secondary suppression, it's the value of the cell by default, can be
-specified for each cell, fill with NA if the cost doesn't need to be changed
+specified for each cell, filled with NA if the cost doesn't need to be changed
 for all cells \cr
-(Variable numeric qui permet de changer la coût de suppression d'une cellule,
-pris en compte dans les algorithmes de secret secondaire.Par défaut le coût
-correspond à la valeur de la cellule.  peut être spécifié pour chacune des cellules,
+(Variable numeric qui permet de changer le coût de suppression d'une cellule,
+pris en compte dans les algorithmes de secret secondaire. Par défaut le coût
+correspond à la valeur de la cellule. Peut être spécifié pour chacune des cellules,
 peut contenir des NA pour les coûts que l'on ne souhaite pas modifier.)
 (nombre minimal de décimales à afficher (voir section 'Number of decimals').)}
 

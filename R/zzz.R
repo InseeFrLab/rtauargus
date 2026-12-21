@@ -3,7 +3,7 @@ rtauargus_state <- new.env(parent = emptyenv())
 
 .onLoad <- function(libname, pkgname) {
 
-  # location de l'executable tauargus (version open source sur AUS)
+  # localisation de l'executable tauargus (version open source sur AUS)
   # initialisé au chargement du package seulement
   #   si n'existe pas déjà dans les options de R
    # op.rtauargus défini dans package_options.R

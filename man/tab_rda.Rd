@@ -43,27 +43,27 @@ nom du fichier rda (avec extension)}
 nom du fichier hst (avec extension)}
 
 \item{explanatory_vars}{Vector of explanatory variables \cr
-Variables catégorielles, sous forme  de vecteurs \cr
+Variables catégorielles, sous forme de vecteurs \cr
 Example : \code{c("A21", "TREFF", "REG")} for a table crossing
 \code{A21} x \code{TREFF} x \code{REG}
-(Variable indiquant le secret primaire de type booléen:
+(Variable indiquant le secret primaire de type booléen :
 prend la valeur "TRUE" quand les cellules du tableau doivent être masquées
 par le secret primaire, "FALSE" sinon. Permet de créer un fichier d'apriori)}
 
 \item{secret_var}{Name of the boolean variable which specifies the secret, primary or not :
-equal to "TRUE" if a cell is concerned by the secret,"FALSE" otherwise.
-will  be exported in the apriori file. \cr
-(Variable indiquant le secret  de type booléen:
+equal to "TRUE" if a cell is concerned by the secret, "FALSE" otherwise.
+will be exported in the apriori file. \cr
+(Variable indiquant le secret de type booléen :
 prend la valeur "TRUE" quand les cellules du tableau doivent être masquées
 "FALSE" sinon. Permet de créer un fichier d'apriori)}
 
-\item{cost_var}{Numeric variable allow to change the cost suppression of a cell
+\item{cost_var}{Numeric variable that allows changing the cost of suppression of a cell
 for secondary suppression, it's the value of the cell by default, can be
-specified for each cell, fill with NA if the cost doesn't need to be changed
+specified for each cell, filled with NA if the cost doesn't need to be changed
 for all cells \cr
-(Variable numeric qui permet de changer la coût de suppression d'une cellule,
-pris en compte dans les algorithmes de secret secondaire.Par défaut le coût
-correspond à la valeur de la cellule.  peut être spécifié pour chacune des cellules,
+(Variable numeric qui permet de changer le coût de suppression d'une cellule,
+pris en compte dans les algorithmes de secret secondaire. Par défaut le coût
+correspond à la valeur de la cellule. Peut être spécifié pour chacune des cellules,
 peut contenir des NA pour les coûts que l'on ne souhaite pas modifier.)
 (nombre minimal de décimales à afficher (voir section 'Number of decimals').)}
 
@@ -89,20 +89,20 @@ attribuer la valeur de \code{rtauargus.totcode}.)}
 \item{freq}{Name of the column containing the cell frequency. \cr
 (Nom de la colonne contenant les effectifs pour une cellule)}
 
-\item{maxscore}{Name of the column containing, the value of the largest
+\item{maxscore}{Name of the column containing the value of the largest
 contributor of a cell. \cr
 (Nom de la colonne contenant la valeur du plus gros contributeur
 d'une cellule)}
 
 \item{ip}{Value of the safety margin in \% (must be an integer).
-(Valeur pour les intervalles de protection en \%, doit être entier )}
+(Valeur pour les intervalles de protection en \%, doit être entier)}
 
-\item{maxscore_2}{Name of the column containing, the value of the second largest
+\item{maxscore_2}{Name of the column containing the value of the second largest
 contributor to a cell. \cr
 (Nom de la colonne contenant la valeur du deuxième plus gros contributeur
 d'une cellule)}
 
-\item{maxscore_3}{Name of the column containing, the value of the third largest
+\item{maxscore_3}{Name of the column containing the value of the third largest
 contributor to a cell. \cr
 (Nom de la colonne contenant la valeur du troisième plus gros contributeur
 d'une cellule)}
@@ -113,13 +113,13 @@ d'une cellule)}
 \item{hierleadstring}{The character that is used to indicate the depth of a
 code in the hierarchy. \cr}
 
-\item{codelist}{file(s) containing labels of a categorical variables
+\item{codelist}{file(s) containing labels of the categorical variables
 (see section 'Specific parameters' for the syntax of this parameter). \cr
 (Fichier(s) contenant les libellés des variables catégorielles
 (voir section 'Specific parameters' pour la syntaxe de ce paramètre).)}
 
 \item{separator}{Character used as separator in the .tab file. \cr
-(Caractère utilisé en tant que separateur dans le fichier .tab)}
+(Caractère utilisé en tant que séparateur dans le fichier .tab)}
 
 \item{secret_no_pl}{name of a boolean variable which indicates the cells
 on which the protection levels won't be applied. If \code{secret_no_pl = NULL}
@@ -152,9 +152,9 @@ If there is the additional boolean variable which indicates the primary secret
 in the table (of tabulated data), the function tab_rda will create
 an apriori file in a format conforming to tauargus. \cr
 
-Le fichier d'apriori (.hst) récapitule pour chaque valeurs
-du tableau si elles sont concernées par le secret primaire ou non.
-Avec ce fichier tau-argus n'aura plus besoin de poser le secret primaire lui même,
+Le fichier d'apriori (.hst) récapitule pour chaque valeur
+du tableau si elle est concernée par le secret primaire ou non.
+Avec ce fichier tau-argus n'aura plus besoin de poser le secret primaire lui-même,
 il se basera sur le fichier d'apriori pour le faire.
 Le paramètre \code{secret_var} indique le nom de la variable du secret primaire.
 Si l'on rajoute cette variable supplémentaire indiquant
@@ -171,7 +171,7 @@ The names of the elements of the vector give the variable concerned and
 the elements of the vector give the value of the parameter for Tau-Argus.
 An unnamed element will set the default value for each variable. \cr
 
-(Les paramètres \code{totcode},  et \code{codelist}
+(Les paramètres \code{totcode}, et \code{codelist}
 sont à renseigner sous la forme d'un vecteur indiquant la valeur à prendre
 pour chaque variable.
 
@@ -192,7 +192,7 @@ by default : \verb{<TOTCODE> "Total"}
 toutes les variables catégorielles}
 \item{\code{totcode = c("global", size="total", income="total")} :
 \verb{<TOTCODE> "global"} pour toutes les variables catégorielles
-sauf  \code{size} and \code{income}} qui se verront affecter
+sauf \code{size} et \code{income}} qui se verront affecter
 le total : \verb{<TOTCODE> "total"}
 Par défaut : \verb{<TOTCODE> "Total"}
 }
@@ -206,7 +206,7 @@ Parameter \code{hrc} has the same syntax as \code{totcode} and
 Hierarchy is defined in an separate hrc file (\strong{hiercodelist}).
 which can be written with the function \code{write_hrc2()}.
 The function expects the location of this file (and a possible \code{hierleadstring}
-if it differs from the default option of the package : @.
+if it differs from the default option of the package).
 The path to the existing file is explicitly given.
 The elements of the vector in parameter must be named (with the name of the variable),
 even if there is only one element.
@@ -223,7 +223,7 @@ qui peut être écrit à l'aide de la fonction \code{write_hrc2()}.
 La fonction attend l'emplacement de ce fichier (et un éventuel \code{hierleadstring}
 s'il diffère de l'option par défaut du package).
 Le chemin vers le fichier existant est explicitement donné.
-Les éléments du vecteur en paramètre doivent nommés (avec le nom de la variable),
+Les éléments du vecteur en paramètre doivent être nommés (avec le nom de la variable),
 même s'il n'y a qu'un seul élément.
 
 \emph{Exemple :} \code{c(category="category.hrc")}

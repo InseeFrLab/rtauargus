@@ -37,10 +37,10 @@ an additional boolean variable that indicates the primary secret of type boolean
 une variable supplémentaire indiquant le secret primaire de type booléen.)}
 
 \item{explanatory_vars}{Vector of explanatory variables \cr
-Variables catégorielles, sous forme  de vecteurs \cr
+Variables catégorielles, sous forme de vecteurs \cr
 Example : \code{c("A21", "TREFF", "REG")} for a table crossing
 \code{A21} x \code{TREFF} x \code{REG}
-(Variable indiquant le secret primaire de type booléen:
+(Variable indiquant le secret primaire de type booléen :
 prend la valeur "TRUE" quand les cellules du tableau doivent être masquées
 par le secret primaire, "FALSE" sinon. Permet de créer un fichier d'apriori)}
 
@@ -67,9 +67,9 @@ attribuer la valeur de \code{rtauargus.totcode}.)}
 à n niveaux de profondeur dans la hiérarchie.)}
 
 \item{secret_var}{Name of the boolean variable which specifies the secret, primary or not :
-equal to "TRUE" if a cell is concerned by the secret,"FALSE" otherwise.
-will  be exported in the apriori file. \cr
-(Variable indiquant le secret  de type booléen:
+equal to "TRUE" if a cell is concerned by the secret, "FALSE" otherwise.
+will be exported in the apriori file. \cr
+(Variable indiquant le secret de type booléen :
 prend la valeur "TRUE" quand les cellules du tableau doivent être masquées
 "FALSE" sinon. Permet de créer un fichier d'apriori)}
 
@@ -78,13 +78,13 @@ on which the protection levels won't be applied. If \code{secret_no_pl = NULL}
 (default), the protection levels are applied on each cell which gets a \code{TRUE}
 status for the \code{secret_var}.\cr}
 
-\item{cost_var}{Numeric variable allow to change the cost suppression of a cell
+\item{cost_var}{Numeric variable that allows changing the cost of suppression of a cell
 for secondary suppression, it's the value of the cell by default, can be
-specified for each cell, fill with NA if the cost doesn't need to be changed
+specified for each cell, filled with NA if the cost doesn't need to be changed
 for all cells \cr
-(Variable numeric qui permet de changer la coût de suppression d'une cellule,
-pris en compte dans les algorithmes de secret secondaire.Par défaut le coût
-correspond à la valeur de la cellule.  peut être spécifié pour chacune des cellules,
+(Variable numeric qui permet de changer le coût de suppression d'une cellule,
+pris en compte dans les algorithmes de secret secondaire. Par défaut le coût
+correspond à la valeur de la cellule. Peut être spécifié pour chacune des cellules,
 peut contenir des NA pour les coûts que l'on ne souhaite pas modifier.)
 (nombre minimal de décimales à afficher (voir section 'Number of decimals').)}
 
@@ -95,9 +95,9 @@ peut contenir des NA pour les coûts que l'on ne souhaite pas modifier.)
 (Nom de la colonne contenant les effectifs pour une cellule)}
 
 \item{ip}{Value of the safety margin in \% (must be an integer).
-(Valeur pour les intervalles de protection en \%, doit être entier )}
+(Valeur pour les intervalles de protection en \%, doit être entier)}
 
-\item{maxscore}{Name of the column containing, the value of the largest
+\item{maxscore}{Name of the column containing the value of the largest
 contributor of a cell. \cr
 (Nom de la colonne contenant la valeur du plus gros contributeur
 d'une cellule)}

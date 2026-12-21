@@ -22,7 +22,7 @@ run_arb(
 (nom du fichier batch à exécuter.)}
 
 \item{is_tabular}{boolean, if the data is already tabulated or not \cr
-(booléen, si les données sont déja tabulées ou non)}
+(booléen, si les données sont déjà tabulées ou non)}
 
 \item{missing_dir}{what to do if the folders where the results will be written
 results do not exist ("stop" to trigger an error, "create" to
@@ -37,7 +37,7 @@ créer les dossiers manquants).)}
 \item{logbook}{name of the file where the error log is saved.
 If NULL, a "logbook.txt" file will be saved in the working directory). \cr
 (nom du fichier où est enregistré le journal d'erreurs.
-Si NULL, le fichier "logbook.txt" sera suavegardé sur le répertoire de travail.)}
+Si NULL, le fichier "logbook.txt" sera sauvegardé sur le répertoire de travail.)}
 
 \item{show_batch_console}{to display the batch progress in the
 console. \cr
@@ -78,7 +78,7 @@ therefore requires the software to be accessible from the workstation.
 The location of the TauArgus.exe program is defined globally when
 loading the package, from the \code{TAUARGUS_EXE} environment variable (see
 \code{\link[=set_tauargus_exe]{set_tauargus_exe()}}) or the \code{rtauargus.tauargus_exe} option. In fact, the argument \code{tauargus_exe} will not
-normally not have to be specified (except to override the global option the
+normally have to be specified (except to override the global option the
 time of the execution of the function).
 
 Checks are made before the actual launching of Tau-Argus:

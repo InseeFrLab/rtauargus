@@ -34,7 +34,7 @@ knitr::opts_knit$set(root.dir = getwd())
 Dans le package `rtauargus`, il est maintenant possible de protéger un ensemble
 de tableaux liés en une seule fois. La fonction pour le faire s'appelle
 `tab_multi_manager()`. L'algorithme très simple implémenté pour gérer la protection
-ne dépend pas du nombre de tableaux. Par conséquent,la fonction peut théoriquement
+ne dépend pas du nombre de tableaux. Par conséquent, la fonction peut théoriquement
 traiter un nombre indéfini de tableaux. Bien sûr, l'utilisation pratique est limitée
 par la puissance de l'ordinateur. Cependant, nous sommes confiants sur la capacité
 de la fonction à traiter la plupart des cas. Nous sommes intéressés par les cas que
@@ -64,8 +64,8 @@ développés pour montrer comment l'utiliser dans diverses situations.
 Tout d'abord, la fonction fusionne tous les tableaux de l'ensemble. Dans la table
 obtenue, des variables booléennes sont ajoutées pour indiquer si une cellule
 appartient à un tableau ou non. Il y a donc autant de variables booléennes que de
-tableaux dans l'ensemble.Le tableau fusionné est un moyen très efficace pour détecter
-rapidement les cellules communes. Ainsi ,le rapport des suppressions est automatisé.
+tableaux dans l'ensemble. Le tableau fusionné est un moyen très efficace pour détecter
+rapidement les cellules communes. Ainsi, le rapport des suppressions est automatisé.
 
 Le processus de protection est séquentiel : un tableau à la fois. Pour gérer la protection
 de toutes les tables et ne pas oublier une table ou des liens, l'algorithme implémenté
@@ -87,8 +87,8 @@ Ensuite, l'algorithme se déroule comme indiqué dans la figure suivante :
 ## Résultats
 
 La fonction renvoie la liste originale des tableaux avec d'autres variables qui
-sont des variables booléennes (TRUE si la cellule doit être masquée sinon FALSE).
-, décrivant toutes les étapes du processus de suppression. Chaque étape prend en
+sont des variables booléennes (TRUE si la cellule doit être masquée sinon FALSE),
+décrivant toutes les étapes du processus de suppression. Chaque étape prend en
 compte les résultats précédents et la dernière variable indique le statut final
 d'une cellule.
 Le statut final de chaque cellule est facilement déductible à l'aide de cette
@@ -96,7 +96,7 @@ dernière variable et de l'état de suppression primaire calculé précédemment
 l'utilisateur.
 
 De plus, la fonction écrit tous les fichiers τ-Argus créés au cours du processus.
-A la fin, seul le dernier processus pour chaque table est disponible dans le
+À la fin, seul le dernier processus pour chaque table est disponible dans le
 répertoire choisi. Un journal (`journal.txt`) est également fourni. Il décrit chaque
 étape du processus de suppression : Quelle table est protégée, combien de nouvelles
 cellules communes ont été atteintes par la suppression secondaire.
@@ -104,7 +104,7 @@ cellules communes ont été atteintes par la suppression secondaire.
 en mentionnant l'itération à laquelle chacune a été masquée.
 
 
-## Quelques détails sur les paramètres de `tab_multi_manager()``
+## Quelques détails sur les paramètres de `tab_multi_manager()`
 
 - **dir_name**
 le répertoire qui contiendra tous les fichiers créés, s'il n'existe pas, il sera créé.
@@ -116,11 +116,11 @@ exemple : c(ACTIVITY = "chemin_vers_fichier/act.hrc", NUTS = "chemin_vers_fichie
 
 - **alt_hrc**
 Une liste nommée utile pour traiter les hiérarchies non emboitées. Les noms de la liste
-sont les noms des tableaux pour lesquelles une autre hiérarchie(non emboitée en général)
+sont les noms des tableaux pour lesquelles une autre hiérarchie (non emboîtée en général)
 doit être utilisée.
 exemple : Si T1 et T2 ont une variable explicative, appelée ACTIVITY, et la
 même variable de réponse, mais la variable `ACTIVITY` n'a pas la même hiérarchie
-dans les les deux tables. Supposons que les hiérarchies (act1.hrc et act2.hrc) ne
+dans les deux tables. Supposons que les hiérarchies (act1.hrc et act2.hrc) ne
 sont pas emboitées. Dans ce cas, nous écrivons les deux arguments comme suit :
 
   - hrc = c(ACTIVITY = "path_to_file/act_1.hrc") : Par défaut, cette hiérarchie sera
@@ -130,7 +130,7 @@ sont pas emboitées. Dans ce cas, nous écrivons les deux arguments comme suit :
 
 - **totcode**
 Le code du total pour chaque variable explicative. Il est recommandé d'utiliser le même
-même code de total pour chaque variable. Si par exemple le code est "Total" pour
+code de total pour chaque variable. Si par exemple le code est "Total" pour
 toutes les variables.
 La syntaxe suivante est autorisée : totcode = "Total"
 
@@ -146,7 +146,7 @@ de les fournir dans la table de départ.
 Une liste nommée pour les codes de totaux alternatifs. Voir `alt_hrc` pour l'utilisation.
 
 - **value**
-Le nom de colonne de la variable de réponse dans les tableauxs, il DOIT identique
+Le nom de colonne de la variable de réponse dans les tableaux, il DOIT être identique
 pour chaque table.
 Par exemple : valeur = "turnover".
 Valeur par défaut : "value".
@@ -166,9 +166,9 @@ Valeur par défaut : "is_secret_prim".
 - **suppression**
 L'algorithme requis pour effectuer la suppression secondaire,
 expliqué dans la vignette safety_rules. Si Modular est choisi, après la
-après la première itération sur une table donnée, les options singleton,
+première itération sur une table donnée, les options singleton,
 multi-singleton et minFreq sont désactivées.
-défaut : MOD(1,5,1,0,0)"
+défaut : MOD(1,5,1,0,0)
 
 - **ip_start**
   Les intervalles de protection pour la première itération sur une table donnée
@@ -181,7 +181,7 @@ par défaut : 10
 par défaut : 0
 
 - **num_iter_max**
-Nombre d'itération maximum sur un tableau,  ce paramètre est ici pour assurer le
+Nombre d'itérations maximum sur un tableau, ce paramètre est ici pour assurer le
 fait que la fonction va s'arrêter. En pratique on n'atteint jamais la limite de 10.
 par défaut : 10
 
@@ -289,7 +289,7 @@ total_codes <- "Total"
 ### Préparation des fichiers hiérarchiques
 
 `ACTIVITY` et `NUTS` sont deux variables hiérarchiques. On utilise une table de
-correspondance pour chacune d'entre  elles pour créer le fichier .hrc dont &tau;-Argus
+correspondance pour chacune d'entre elles pour créer le fichier .hrc dont &tau;-Argus
 a besoin.
 
 ```{r corr_tables}
@@ -308,7 +308,7 @@ hrc_file_nuts <- write_hrc2(
 )
 ```
 
-Pour spécifier les nom des fichiers hrc, on crée un vecteur nommé (ou une liste) :
+Pour spécifier les noms des fichiers hrc, on crée un vecteur nommé (ou une liste) :
 
 ```{r hrc_files}
 hrc_files <- list(
@@ -488,12 +488,12 @@ res <- tab_multi_manager(
 
 #### Détail de la vignette
 
-- Authors: **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>** & **<a href="mailto:nathanael.rastout@insee.fr">Nathanael Rastout</a>**
-  - Last update: **`r format(Sys.time(), "%d/%m/%Y")`**
-  - Version of rtauargus used: **`r packageVersion("rtauargus")`**
-  - Version of &tau;-Argus used : **TauArgus 4.2.3**
-  - R version used :  **`r packageVersion("base")`**
+- Auteurs : **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>** & **<a href="mailto:nathanael.rastout@insee.fr">Nathanael Rastout</a>**
+  - Dernière mise à jour : **`r format(Sys.time(), "%d/%m/%Y")`**
+  - Version de rtauargus utilisée : **`r packageVersion("rtauargus")`**
+  - Version de &tau;-Argus utilisée : **TauArgus 4.2.3**
+  - Version de R utilisée :  **`r packageVersion("base")`**
 
   <p style="text-align: right">
-  <a href="#TOC" title="Back to summary">summary &uarr;</a>
+  <a href="#TOC" title="Retour sommaire">sommaire &uarr;</a>
   </p>

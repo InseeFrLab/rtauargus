@@ -20,7 +20,7 @@
 #' The results are then aggregated into a single list, as if Tau-Argus
 #' had been called only once.
 #'
-#' Modifying `grp_size` will not change the result, only the time
+#' Modifying `grp_size` will not change the result, only the
 #' execution time. A value around 5 (default) seems to be a good compromise
 #' between reading too large asc files and calling Tau-Argus too often.
 #' It can be adjusted according to the number of
@@ -53,7 +53,7 @@
 #' In return for the speed of execution, the crossings must have the
 #' same characteristics (same primary secret rules, same secondary secret method,
 #' same weighting variable, etc.). The parameters
-#' `safety_rules`, `supress`, ..., must therefore contain a
+#' `safety_rules`, `suppress`, ..., must therefore contain a
 #' unique value.
 #'
 #' Moreover, it is not possible to specify `asc_filename`,
@@ -70,7 +70,7 @@
 #' (En contrepartie de la vitesse d'exécution, les croisements doivent avoir les
 #' mêmes caractéristiques (mêmes règles de secret primaire, même méthode de
 #' secret secondaire, même variable de pondération, etc.). Les paramètres
-#' `safety_rules`, `supress`, ..., doivent donc contenir une valeur
+#' `safety_rules`, `suppress`, ..., doivent donc contenir une valeur
 #' unique.
 #'
 #' De plus, il n'est pas possible de spécifier `asc_filename`,

@@ -140,25 +140,25 @@ write_rda_tab <- function(info_vars) {
 #' @param hst_filename hst file name (with .hst extension) \cr
 #' nom du fichier hst (avec extension)
 #' @param explanatory_vars  Vector of explanatory variables \cr
-#'  Variables catégorielles, sous forme  de vecteurs \cr
+#'  Variables catégorielles, sous forme de vecteurs \cr
 #' Example : `c("A21", "TREFF", "REG")` for a table crossing
 #' `A21` x `TREFF` x `REG`
-#' (Variable indiquant le secret primaire de type booléen:
+#' (Variable indiquant le secret primaire de type booléen :
 #' prend la valeur "TRUE" quand les cellules du tableau doivent être masquées
 #' par le secret primaire, "FALSE" sinon. Permet de créer un fichier d'apriori)
 #' @param secret_var Name of the boolean variable which specifies the secret, primary or not :
-#'  equal to "TRUE" if a cell is concerned by the secret,"FALSE" otherwise.
-#' will  be exported in the apriori file. \cr
-#' (Variable indiquant le secret  de type booléen:
+#'  equal to "TRUE" if a cell is concerned by the secret, "FALSE" otherwise.
+#' will be exported in the apriori file. \cr
+#' (Variable indiquant le secret de type booléen :
 #' prend la valeur "TRUE" quand les cellules du tableau doivent être masquées
 #'"FALSE" sinon. Permet de créer un fichier d'apriori)
-#' @param cost_var Numeric variable allow to change the cost suppression of a cell
+#' @param cost_var Numeric variable that allows changing the cost of suppression of a cell
 #' for secondary suppression, it's the value of the cell by default, can be
-#' specified for each cell, fill with NA if the cost doesn't need to be changed
+#' specified for each cell, filled with NA if the cost doesn't need to be changed
 #' for all cells \cr
-#' (Variable numeric qui permet de changer la coût de suppression d'une cellule,
-#' pris en compte dans les algorithmes de secret secondaire.Par défaut le coût
-#' correspond à la valeur de la cellule.  peut être spécifié pour chacune des cellules,
+#' (Variable numeric qui permet de changer le coût de suppression d'une cellule,
+#' pris en compte dans les algorithmes de secret secondaire. Par défaut le coût
+#' correspond à la valeur de la cellule. Peut être spécifié pour chacune des cellules,
 #' peut contenir des NA pour les coûts que l'on ne souhaite pas modifier.)
 #' (nombre minimal de décimales à afficher (voir section 'Number of decimals').)
 #' @param hrc Informations of hierarchical variables (see section
@@ -180,26 +180,26 @@ write_rda_tab <- function(info_vars) {
 #' @param freq Name of the column containing the cell frequency. \cr
 #' (Nom de la colonne contenant les effectifs pour une cellule)
 #' @param ip Value of the safety margin in % (must be an integer).
-#' (Valeur pour les intervalles de protection en %, doit être entier )
-#' @param maxscore Name of the column containing, the value of the largest
+#' (Valeur pour les intervalles de protection en %, doit être entier)
+#' @param maxscore Name of the column containing the value of the largest
 #' contributor of a cell. \cr
 #' (Nom de la colonne contenant la valeur du plus gros contributeur
 #' d'une cellule)
-#' @param maxscore_2 Name of the column containing, the value of the second largest
+#' @param maxscore_2 Name of the column containing the value of the second largest
 #' contributor to a cell. \cr
 #' (Nom de la colonne contenant la valeur du deuxième plus gros contributeur
 #' d'une cellule)
-#' @param maxscore_3 Name of the column containing, the value of the third largest
+#' @param maxscore_3 Name of the column containing the value of the third largest
 #' contributor to a cell. \cr
 #' (Nom de la colonne contenant la valeur du troisième plus gros contributeur
 #' d'une cellule)
 #' @param decimals Minimum number of decimals to display
 #' (see section 'Number of decimals') \cr
 #' @param separator Character used as separator in the .tab file. \cr
-#' (Caractère utilisé en tant que separateur dans le fichier .tab)
+#' (Caractère utilisé en tant que séparateur dans le fichier .tab)
 #' @param hierleadstring  The character that is used to indicate the depth of a
 #' code in the hierarchy. \cr
-#' @param codelist file(s) containing labels of a categorical variables
+#' @param codelist file(s) containing labels of the categorical variables
 #' (see section 'Specific parameters' for the syntax of this parameter). \cr
 #' (Fichier(s) contenant les libellés des variables catégorielles
 #' (voir section 'Specific parameters' pour la syntaxe de ce paramètre).)
@@ -224,9 +224,9 @@ write_rda_tab <- function(info_vars) {
 #' an apriori file in a format conforming to tauargus. \cr
 #'
 #'
-#' Le fichier d'apriori (.hst) récapitule pour chaque valeurs
-#' du tableau si elles sont concernées par le secret primaire ou non.
-#' Avec ce fichier tau-argus n'aura plus besoin de poser le secret primaire lui même,
+#' Le fichier d'apriori (.hst) récapitule pour chaque valeur
+#' du tableau si elle est concernée par le secret primaire ou non.
+#' Avec ce fichier tau-argus n'aura plus besoin de poser le secret primaire lui-même,
 #' il se basera sur le fichier d'apriori pour le faire.
 #' Le paramètre `secret_var` indique le nom de la variable du secret primaire.
 #' Si l'on rajoute cette variable supplémentaire indiquant
@@ -242,7 +242,7 @@ write_rda_tab <- function(info_vars) {
 #' the elements of the vector give the value of the parameter for Tau-Argus.
 #' An unnamed element will set the default value for each variable. \cr
 #'
-#' (Les paramètres `totcode`,  et `codelist`
+#' (Les paramètres `totcode`, et `codelist`
 #' sont à renseigner sous la forme d'un vecteur indiquant la valeur à prendre
 #' pour chaque variable.
 #'
@@ -263,7 +263,7 @@ write_rda_tab <- function(info_vars) {
 #'     toutes les variables catégorielles}
 #'   \item{`totcode = c("global", size="total", income="total")` :
 #'   `<TOTCODE> "global"` pour toutes les variables catégorielles
-#'   sauf  `size` and `income`} qui se verront affecter
+#'   sauf `size` et `income`} qui se verront affecter
 #'   le total : `<TOTCODE> "total"`
 #'   Par défaut : `<TOTCODE> "Total"`
 #' }
@@ -277,7 +277,7 @@ write_rda_tab <- function(info_vars) {
 #' Hierarchy is defined in an separate hrc file (**hiercodelist**).
 #' which can be written with the function `write_hrc2()`.
 #' The function expects the location of this file (and a possible `hierleadstring`
-#' if it differs from the default option of the package : @.
+#' if it differs from the default option of the package).
 #' The path to the existing file is explicitly given.
 #' The elements of the vector in parameter must be named (with the name of the variable),
 #' even if there is only one element.
@@ -294,7 +294,7 @@ write_rda_tab <- function(info_vars) {
 #' La fonction attend l'emplacement de ce fichier (et un éventuel `hierleadstring`
 #' s'il diffère de l'option par défaut du package).
 #' Le chemin vers le fichier existant est explicitement donné.
-#' Les éléments du vecteur en paramètre doivent nommés (avec le nom de la variable),
+#' Les éléments du vecteur en paramètre doivent être nommés (avec le nom de la variable),
 #' même s'il n'y a qu'un seul élément.
 #'
 #' *Exemple :* `c(category="category.hrc")`
