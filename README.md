@@ -1,6 +1,3 @@
-
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-
 # rtauargus <a href='https://inseefrlab.github.io/rtauargus/'><img src='man/figures/rtauargus_logo_small.png' align="right" width="120" /></a>
 
 The package documentation is available [here](https://inseefrlab.github.io/rtauargus/).
@@ -53,7 +50,7 @@ one is, from now on, encouraged.
     ``` r
     install.packages("remotes")
     remotes::install_github(
-      "InseeFrLab/rtauargus@v-1.3.6",
+      "InseeFrLab/rtauargus",
       build_vignettes = FALSE,
       upgrade = "never"
     )
@@ -193,7 +190,7 @@ be accessible from the workstation. The download of τ-Argus is done on
 the [dedicated page](https://github.com/sdcTools/tauargus/releases) of
 the *sdcTools* git repository.
 
-\_The package was developed on the basis of open source versions of
+*\_*The package was developed on the basis of open source versions of
 τ-Argus (versions 4.2 and above), in particular the version used for
 this version is τ-Argus 4.2.3. It is not compatible with version
-3.5.\*\*\_
+3.5.*
