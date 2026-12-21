@@ -9,7 +9,9 @@ tabulate_micro_data(
   cat_vars = NULL,
   hrc_vars = NULL,
   pond_var = NULL,
+  weight_var = NULL,
   resp_var = NULL,
+  max_contributors = 1L,
   marge_label = "Total"
 )
 }
@@ -20,9 +22,23 @@ tabulate_micro_data(
 
 \item{hrc_vars}{named list (name = VAR final name, value = VAR current names)}
 
-\item{pond_var}{weight (NULL if no weight is used)}
+\item{pond_var}{weight (NULL if no weight is used).
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{weight_var} instead. / Poids (NULL si aucun poids n'est utilisé).
+Utiliser \code{weight_var} à la place.}
+
+\item{weight_var}{weight (NULL if no weight is used).
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#superseded}{\figure{lifecycle-superseded.svg}{options: alt='[Superseded]'}}}{\strong{[Superseded]}}}
 
 \item{resp_var}{vector of response variables (NULL to only compute frequency table)}
+
+\item{max_contributors}{positive integer n. Number of largest contributors
+per cell to keep, to be used to apply the primary secret based on the NK(n, k)
+dominance rule (n = number of largest contributors considered, k = the
+threshold in percent).
+For every response variable R, exactly one contributor column is produced:
+with the default \code{max_contributors = 1} it is \verb{<R>_max}, the largest
+contributor (backwards compatible); with \code{max_contributors = n > 1} it is
+\verb{<R>_sum_topn}, the sum of the n largest values of R in the cell.}
 
 \item{marge_label}{label of margins (applied to all cat and hrc variables)}
 }
@@ -43,7 +59,7 @@ res_all_dtp <- tabulate_micro_data(
   #categorical but not hierarchical variables
   cat_vars = c("A10", "SIZE","CJ"),
   #weight var
-  pond_var = "WEIGHT",
+  weight_var = "WEIGHT",
   #response variable
   resp_var = "TURNOVER",
   # Labels of the margins
@@ -58,10 +74,22 @@ res_all_dtph <- tabulate_micro_data(
   cat_vars = c("SIZE","CJ"),
   #categorical nested variables
   hrc_vars = list(ACTIVITY = c("A10","A21")),
-  pond_var = "WEIGHT",
+  weight_var = "WEIGHT",
   resp_var = c("TURNOVER","PRODUCTION"),
   marge_label = "Total"
 )
 str(res_all_dtph)
+
+# With the 2 largest contributors per cell, to apply the (2, 85) dominance
+# rule as TURNOVER_sum_top2 / TURNOVER_tot > 0.85
+res_all_dtp2 <- tabulate_micro_data(
+  df = indiv_dt,
+  cat_vars = c("SIZE","CJ"),
+  weight_var = "WEIGHT",
+  resp_var = "TURNOVER",
+  max_contributors = 2,
+  marge_label = "Total"
+)
+str(res_all_dtp2)
 
 }

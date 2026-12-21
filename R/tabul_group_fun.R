@@ -149,27 +149,19 @@ tabul_group_all_margins <- function(
 #' @param cat_vars vector of categorical variables but not hierarchical
 #' @param hrc_vars named list (name = VAR final name, value = VAR current names)
 #' @param pond_var weight (NULL if no weight is used).
-#'   \lifecycle{deprecated} Use `weight_var` instead. / Poids (NULL si aucun poids n'est utilisé).
+#'   `r lifecycle::badge("deprecated")` Use `weight_var` instead. / Poids (NULL si aucun poids n'est utilisé).
 #'   Utiliser `weight_var` à la place.
 #' @param weight_var weight (NULL if no weight is used).
-#'   \lifecycle{superseded}
+#'   `r lifecycle::badge("superseded")`
 #' @param resp_var vector of response variables (NULL to only compute frequency table)
 #' @param max_contributors positive integer n. Number of largest contributors
-#'   per cell to keep, to compute the primary secret based on the NK(n, k)
+#'   per cell to keep, to be used to apply the primary secret based on the NK(n, k)
 #'   dominance rule (n = number of largest contributors considered, k = the
-#'   threshold in percent): a cell is secret if the sum of its n largest
-#'   contributions (of the response variable) exceeds k% of the cell total.
-#'   For every response variable, exactly one contributor column is produced:
+#'   threshold in percent).
+#'   For every response variable R, exactly one contributor column is produced:
 #'   with the default `max_contributors = 1` it is `<R>_max`, the largest
 #'   contributor (backwards compatible); with `max_contributors = n > 1` it is
-#'   `<R>_sum_topn`, the sum of the n largest values of R in the cell, and no
-#'   other contributor column is kept (neither `<R>_max` nor any
-#'   `<R>_sum_topi` with i < n). The (n, k) dominance rule then reads, e.g.
-#'   for (2, 85): `TURNOVER_sum_top2 / TURNOVER_tot > 0.85` (with the usual
-#'   `TURNOVER_tot == 0` guard, as in `summarize_secret`). If a cell has less
-#'   than n non-NA observations, `<R>_sum_topn` is `NA`. Only response
-#'   variables are considered: the frequency is governed by the FREQ rule on
-#'   `nb_obs`.
+#'   `<R>_sum_topn`, the sum of the n largest values of R in the cell.
 #' @param marge_label label of margins (applied to all cat and hrc variables)
 #'
 #' @return a tibble
@@ -240,13 +232,13 @@ tabulate_micro_data <- function(
       when = "1.3.7",
       what = "tabulate_micro_data(pond_var)",
       with = "tabulate_micro_data(weight_var)",
-      details = "La variable pond_var est dépréciée, utilisez weight_var à la place. / pond_var is deprecated; please use weight_var instead."
+      details = "La variable pond_var est d\u00e9pr\u00e9ci\u00e9e, utilisez weight_var \u00e0 la place. / pond_var is deprecated; please use weight_var instead."
     )
     if (!is.null(weight_var)) {
       stop(
         "`pond_var` and `weight_var` are both specified. ",
         "Please use `weight_var` only. / Les arguments pond_var et weight_var ",
-        "ne doivent pas être utilisés ensemble. Veuillez n'utiliser que weight_var."
+        "ne doivent pas \u00eatre utilis\u00e9s ensemble. Veuillez n'utiliser que weight_var."
       )
     }
   }
