@@ -39,6 +39,9 @@ editor_options:
   first call of the function, recommending the `OPT(1,1000)` suppression
   method for tables of magnitude data (volume tables). The default
   suppression method remains `MOD(1,5,1,0,0)`.
+- `write_hrc2()`: a first column of the correspondence table with a single
+  modality (e.g. a "Total" column) is now ignored instead of making the
+  function fail with an error (#63).
 - Fixed various typos in the documentation and function docstrings.
 
 ## rtauargus 1.3.6

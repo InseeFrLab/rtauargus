@@ -17,7 +17,12 @@ write_hrc2(
 \arguments{
 \item{corr_table}{Data frame. Correspondence table, from most aggregated level to most detailed one
 \cr
-Table de correspondance, du niveau le plus agrégé au niveau le plus fin}
+Table de correspondance, du niveau le plus agrégé au niveau le plus fin.
+A first column with a single modality (e.g. a "Total" column) carries no
+hierarchical information and is ignored.
+\cr
+Une première colonne à modalité unique (par exemple une colonne « Total »)
+ne porte aucune information hiérarchique et est ignorée.}
 
 \item{file_name}{character string. Name for the output file (with .hrc extension or not).
 If NULL (default), file_name is set to the same name as the correspondence table

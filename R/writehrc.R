@@ -54,7 +54,12 @@ vect_aro <- Vectorize(arobase, vectorize.args = c("string", "number"))
 #'
 #' @param corr_table Data frame. Correspondence table, from most aggregated level to most detailed one
 #' \cr
-#' Table de correspondance, du niveau le plus agrégé au niveau le plus fin
+#' Table de correspondance, du niveau le plus agrégé au niveau le plus fin.
+#' A first column with a single modality (e.g. a "Total" column) carries no
+#' hierarchical information and is ignored.
+#' \cr
+#' Une première colonne à modalité unique (par exemple une colonne « Total »)
+#' ne porte aucune information hiérarchique et est ignorée.
 #' @param file_name character string. Name for the output file (with .hrc extension or not).
 #' If NULL (default), file_name is set to the same name as the correspondence table
 #' \cr
@@ -419,6 +424,16 @@ write_hrc2 <- function(
     corr_table <- na.locf(corr_table)
   }
 
+  # Ignore a first column with a single modality (e.g. a "Total" column in
+  # the hierarchy): such a column carries no hierarchical information (#63).
+  # It is dropped here, before any further processing, so that it does not
+  # take part in the hierarchy construction.
+  if(ncol(corr_table) > 1 &&
+     length(unique(as.character(corr_table[[1]]))) == 1){
+    corr_table <- corr_table[, -1, drop = FALSE]
+    d <- dim.data.frame(corr_table)
+  }
+
   if(adjust_unique_roots==TRUE & ncol(corr_table) > 1){
     #     warning(paste0("If there is unique roots in the table, the function will create
     # fictional roots to adjust the hrc file for Tau-Argus, they will be created
@@ -476,11 +491,6 @@ write_hrc2 <- function(
       }
     }
 
-    # 0.b Remove total if needed
-    if(length(unique(as.character(corr_table[,1]))) == 1){
-      corr_table <- corr_table[,-1]
-    }
-
     # 1. Compare cell values in order to erase duplicates (vertically / horizontally)
 
     corr_table_decale <- rbind(
@@ -489,7 +499,7 @@ write_hrc2 <- function(
     )
     corr_table_dec_left <- cbind(
       w = rep("col1"),
-      corr_table[,1:d[2]-1]
+      corr_table[, 1:(d[2]-1), drop = FALSE]
     )
 
     compare <- corr_table == corr_table_decale #<-- cells identical to their upper
