@@ -7,26 +7,35 @@ editor_options:
     wrap: 72
 ---
 
-## rtauargus (development version)
+## rtauargus 1.3.7
 
-- The location of Tau-Argus no longer defaults to a hard-coded `Y:/` path.
-It is now read from the `TAUARGUS_EXE` environment variable (e.g. defined in
-`.Renviron`).
+[01/2027]
 
-- New `set_tauargus_exe()` to set the location for the session or save it in
-`.Renviron` (`install = TRUE`), and `get_tauargus_exe()` to retrieve it
-(from the session environment, or else from `.Renviron`).
-
-- If `TAUARGUS_EXE` is not set, Tau-Argus is searched for automatically
-(on the `PATH` and in the usual install locations; the most recent version is
-used). If it still cannot be found, `run_arb()` opens a file chooser in
-interactive sessions to select TauArgus.exe, and offers to save it in
-`.Renviron`.
-
-- The location of Tau-Argus is validated: `set_tauargus_exe()` stops if the
-file does not exist or is a folder (`check = FALSE` to store it anyway), and
-if `TAUARGUS_EXE` points to a missing file, the automatic search is used
-instead, with a message.
+- `tabulate_micro_data()`:
+  - Added the `max_contributors` argument to compute the sum of the `n`
+    largest contributors in each cell, supporting the implementation of
+    NK(n, k) dominance rules. The default value (`1`) preserves backward
+    compatibility by retaining the previous behaviour.
+  - Added the `weight_var` argument as a replacement for `pond_var`. The
+    latter is now deprecated but remains supported for backward
+    compatibility.
+- The location of Tau-Argus no longer defaults to a hard-coded `Y:/`
+  path. It is now read from the `TAUARGUS_EXE` environment variable
+  (e.g. defined in `.Renviron`):
+  - New `set_tauargus_exe()` to set the location for the session or save
+    it in `.Renviron` (`install = TRUE`), and `get_tauargus_exe()` to
+    retrieve it (from the session environment, or else from
+    `.Renviron`).
+  - If `TAUARGUS_EXE` is not set, Tau-Argus is searched for
+    automatically (on the `PATH` and in the usual install locations; the
+    most recent version is used). If it still cannot be found,
+    `run_arb()` opens a file chooser in interactive sessions to select
+    TauArgus.exe, and offers to save it in `.Renviron`.
+  - The location of Tau-Argus is validated: `set_tauargus_exe()` stops
+    if the file does not exist or is a folder (`check = FALSE` to store
+    it anyway), and if `TAUARGUS_EXE` points to a missing file, the
+    automatic search is used instead, with a message.
+- Fixed various typos in the documentation and function docstrings.
 
 ## rtauargus 1.3.6
 

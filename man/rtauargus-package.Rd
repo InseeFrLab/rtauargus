@@ -25,6 +25,7 @@ Authors:
 \itemize{
   \item Julien Jamme \email{julien.jamme@insee.fr}
   \item Pierre-Yves Berrard \email{pierre-yves.berrard@insee.fr}
+  \item Julien Desclodure \email{julien.desclodure@insee.fr}
   \item Nathanaël Rastout \email{nathanael.rastout@insee.fr}
   \item Jeanne Pointet
   \item Félix Beroud
