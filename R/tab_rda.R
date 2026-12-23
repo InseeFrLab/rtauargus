@@ -340,7 +340,7 @@ write_rda_tab <- function(info_vars) {
 #'   hrc              = c(category = "category.hrc"),
 #'   explanatory_vars = c("category" , "size", "area"),
 #'   secret_var       = "primary_secret",
-#'   cost_var         = "cost"
+#'   cost_var         = "cost",
 #'   totcode          = c(
 #'     category = "global",
 #'     size     = "total",
