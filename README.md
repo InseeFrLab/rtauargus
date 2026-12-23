@@ -1,10 +1,14 @@
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
 # rtauargus <a href='https://inseefrlab.github.io/rtauargus/'><img src='man/figures/rtauargus_logo_small.png' align="right" width="120" /></a>
 
-The package documentation is available [here](https://inseefrlab.github.io/rtauargus/).
-
 <!-- badges: start -->
+
 <!-- [![pipeline status](https://gitlab.insee.fr/outilsconfidentialite/rtauargus/badges/master/pipeline.svg)](https://gitlab.insee.fr/outilsconfidentialite/rtauargus/-/pipelines) -->
+
 <!-- badges: end -->
+
 <!--![](vignettes/R_logo_small.png) ![](vignettes/TauBall2_small.png)-->
 
 ## Run τ-Argus from R
@@ -69,6 +73,18 @@ When loading the package, the console displays some information:
 
 ``` r
 library(rtauargus)
+#> 
+#> Tau-Argus : not found
+#>   (you will be asked to select TauArgus.exe when it is first needed)
+#> 
+#>   To set the location permanently (saved in .Renviron) :
+#>     set_tauargus_exe("path/to/TauArgus.exe", install = TRUE)
+#> 
+#>   To set it for the current session only :
+#>     set_tauargus_exe("path/to/TauArgus.exe")
+#> 
+#>   To display all the options of the package :
+#>     rtauargus_options()
 ```
 
 In particular, it shows the location of the τ-Argus software. This
@@ -87,8 +103,8 @@ set_tauargus_exe("C:/path/to/TauArgus/TauArgus.exe")
 
 `get_tauargus_exe()` returns the location currently in use. If you skip
 this step, the package looks for τ-Argus in the usual install locations
-and, if it cannot find it, asks you to select TauArgus.exe the first time
-it is needed.
+and, if it cannot find it, asks you to select TauArgus.exe the first
+time it is needed.
 
 For the following demonstration, a fictitious table will be used:
 
@@ -122,24 +138,33 @@ ex1 <- tab_rtauargus(
   value = "VAL",
   freq = "N_OBS",
   maxscore = "MAX",
-  totcode = c(ACTIVITY="Total",SIZE="Total")
+  totcode = c(ACTIVITY="Total",SIZE="Total"),
+  suppress="OPT(1,1000)"
 )
-#> Start of batch procedure; file: Z:\SDC\OutilsConfidentialite\rtauargus\tauargus_files\ex1.arb
-#> <OPENTABLEDATA> "Z:\SDC\OutilsConfidentialite\rtauargus\tauargus_files\ex1.tab"
-#> <OPENMETADATA> "Z:\SDC\OutilsConfidentialite\rtauargus\tauargus_files\ex1.rda"
+#> 
+#> rtauargus: when protecting tables of magnitude data (volume tables), it is recommended to use the OPT(1,1000) suppression method (i.e. suppress = "OPT(1,1000)"). OPT produces more accurate protection intervals than the default MOD(1,5,1,0,0) method, at the cost of a longer execution time. For frequency counts, the default method is generally sufficient.
+#> Start of batch procedure; file: Z:\confidentialite\rtauargus\tauargus_files\ex1.arb
+#> <OPENTABLEDATA> "Z:\confidentialite\rtauargus\tauargus_files\ex1.tab"
+#> <OPENMETADATA> "Z:\confidentialite\rtauargus\tauargus_files\ex1.rda"
 #> <SPECIFYTABLE> "ACTIVITY""SIZE"|"VAL"||
 #> <SAFETYRULE> FREQ(3,10)|NK(1,85)
 #> <READTABLE> 1
 #> Tables have been read
-#> <SUPPRESS> MOD(1,5,1,0,0)
-#> Start of the modular protection for table ACTIVITY x SIZE | VAL
-#> End of modular protection. Time used 0 seconds
+#> <SUPPRESS> OPT(1,1000)
+#> End of Optimal protection. Time used 0 seconds
 #>                    Number of suppressions: 2
-#> <WRITETABLE> (1,4,,"Z:\SDC\OutilsConfidentialite\rtauargus\tauargus_files\ex1.csv")
+#> <WRITETABLE> (1,4,,"Z:\confidentialite\rtauargus\tauargus_files\ex1.csv")
 #> Table: ACTIVITY x SIZE | VAL has been written
-#>                    Output file name: Z:\SDC\OutilsConfidentialite\rtauargus\tauargus_files\ex1.csv
+#>                    Output file name: Z:\confidentialite\rtauargus\tauargus_files\ex1.csv
 #> End of TauArgus run
 ```
+
+When protecting tables of magnitude data (volume tables), it is
+recommended to use the OPTIMAL suppression method
+(i.e. `suppress = "OPT(1,1000)"`). OPT produces more accurate protection
+intervals than the default MOD(1,5,1,0,0) method, at the cost of a
+longer execution time. For frequency counts, the default method is
+generally sufficient.
 
 By default, the function displays in the console the logbook content in
 which user can read all steps run by τ-Argus. This can be retrieved in
@@ -150,11 +175,11 @@ By default, the function returns the original dataset with one variable
 more, called `Status`, directly resulting from τ-Argus and describing
 the status of each cell as follows:
 
-\-`A`: primary secret cell because of frequency rule;  
--`B`: primary secret cell because of dominance rule (1st contributor);  
+\-`A`: primary secret cell because of frequency rule;\
+-`B`: primary secret cell because of dominance rule (1st contributor);\
 -`C`: primary secret cell because of frequency rule (more contributors
-in case when n\>1);  
--`D`: secondary secret cell;  
+in case when n\>1);\
+-`D`: secondary secret cell;\
 -`V`: valid cells - no need to mask.
 
 ``` r
@@ -192,5 +217,4 @@ the *sdcTools* git repository.
 
 ***The package was developed on the basis of open source versions of
 τ-Argus (versions 4.2 and above), in particular the version used for
-this version is τ-Argus 4.2.3. It is not compatible with version
-3.5.***
+this version is τ-Argus 4.2.3. It is not compatible with version 3.5.***
