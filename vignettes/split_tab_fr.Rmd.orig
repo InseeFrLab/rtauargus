@@ -1,5 +1,5 @@
 ---
-title: "Comment poser du secret sur des tableaux à 4 ou 5 dimensions avec `rtauargus`?"
+title: "Comment poser du secret sur des tableaux à 4 ou 5 dimensions avec rtauargus ?"
 subtitle: <h2>![logo rtauargus](../man/figures/rtauargus_logo_small.png)</h2>
 output:
   rmarkdown::html_vignette:
@@ -8,7 +8,7 @@ output:
     number_section: true
     fig_caption: true
 vignette: >
-  %\VignetteIndexEntry{Gestion des tableaux à 4 ou 5 dimensions}
+  %\VignetteIndexEntry{Comment poser du secret sur des tableaux à 4 ou 5 dimensions avec rtauargus ?}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

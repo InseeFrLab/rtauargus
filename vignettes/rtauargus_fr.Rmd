@@ -1,12 +1,12 @@
 ---
-title: "Tau-Argus depuis R - données tabulées"
+title: "τ-Argus depuis R - données tabulées"
 subtitle: <h2>![logo R](R_logo_small.png)![logo &tau;-Argus](TauBall2_small.png)<br/>Package {rtauargus}</h2>
 output:
   rmarkdown::html_vignette:
     toc: true
     toc_depth: 3
 vignette: >
-  %\VignetteIndexEntry{Tau-Argus depuis R - données tabulées}
+  %\VignetteIndexEntry{τ-Argus depuis R - données tabulées}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -201,9 +201,6 @@ ex1 <- tab_rtauargus(
   maxscore = "MAX",
   totcode = c(ACTIVITY="Total",SIZE="Total")
 )
-#> 
-#> rtauargus: when protecting tables of magnitude data (volume tables), it is recommended to use the OPT(1,1000) suppression method (i.e. suppress = "OPT(1,1000)"). OPT produces more accurate protection intervals than the default MOD(1,5,1,0,0) method, at the cost of a longer execution time. For frequency counts, the default method is generally sufficient.
-#> Tau-Argus could not be found. Please select the TauArgus.exe file in the window that opens.
 #> Start of batch procedure; file: Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.arb
 #> <OPENTABLEDATA> "Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.tab"
 #> <OPENMETADATA> "Z:\confidentialite\rtauargus\vignettes\tauargus_files\ex1\ex1.rda"
@@ -505,7 +502,7 @@ de la fonction `tab_multi_manager()`.
 #### Détail de la vignette
 
 - Auteurs : **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>** & **<a href="mailto:nathanael.rastout@insee.fr">Nathanael Rastout</a>**
-- Dernière mise à jour : **21/12/2026**
+- Dernière mise à jour : **23/12/2026**
 - Version de rtauargus utilisée : **1.3.7**
 - Version de &tau;-Argus utilisée : **TauArgus 4.2.3**
 - Version de R utilisée :  **4.5.3**

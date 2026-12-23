@@ -8,7 +8,7 @@ output:
     number_section: true
     fig_caption: true
 vignette: >
-  %\VignetteIndexEntry{Protect several tables}
+  %\VignetteIndexEntry{Protect several linked tables at once}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

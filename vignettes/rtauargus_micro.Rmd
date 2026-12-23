@@ -1,12 +1,12 @@
 ---
-title: "&tau;-Argus from R - microdata version"
+title: "τ-Argus from R - microdata version"
 subtitle: <h2>![logo R](R_logo_small.png)![logo &tau;-Argus](TauBall2_small.png)<br/>Package {rtauargus}</h2>
 output:
   rmarkdown::html_vignette:
     toc: true
     toc_depth: 3
 vignette: >
-  %\VignetteIndexEntry{Tau-Argus from R - microdata version}
+  %\VignetteIndexEntry{τ-Argus from R - microdata version}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -158,6 +158,7 @@ In particular, it shows the location of the &tau;-Argus software, which is read
 from the `TAUARGUS_EXE` environment variable. To set it once and for all (it is
 saved in your `.Renviron` file and used in every future R session):
 
+
 ``` r
 set_tauargus_exe("C:/path/to/TauArgus/TauArgus.exe", install = TRUE)
 ```
@@ -201,13 +202,13 @@ micro_rtauargus(
   safety_rules = "FREQ(3,10)",
   suppress = "GH(1,100)"
 )
-#> Start of batch procedure; file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e87f223e1a.arb
-#> <OPENMICRODATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e872ba4592.asc"
-#> <OPENMETADATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e872ba4592.rda"
+#> Start of batch procedure; file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_1606018556105.arb
+#> <OPENMICRODATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_160606a11762.asc"
+#> <OPENMETADATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_160606a11762.rda"
 #> <SPECIFYTABLE> "V1"|"<freq>"||
 #> <SAFETYRULE> FREQ(3,10)
 #> <READMICRODATA>
-#> Start explore file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e872ba4592.asc
+#> Start explore file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_160606a11762.asc
 #> Start computing tables
 #> Table: V1 | <freq> has been specified
 #> Tables have been computed
@@ -219,9 +220,9 @@ micro_rtauargus(
 #>                    Number of suppressions: 1
 #> The hypercube procedure has been applied
 #>                    1 cells have been suppressed
-#> <WRITETABLE> (1,4,,"C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e87868754c.sbs")
+#> <WRITETABLE> (1,4,AS+SE+,"C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_1606034ca3eaf.sbs")
 #> Table: V1 | <freq> has been written
-#>                    Output file name: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e87868754c.sbs
+#>                    Output file name: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_1606034ca3eaf.sbs
 #> End of TauArgus run
 #> NULL
 ```
@@ -254,15 +255,15 @@ secret1 <-
     output_options = c("", "AS+"), # no status for the 1st array
     show_batch_console = FALSE # to hide the log
   )
-#> Start of batch procedure; file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e87b4b16fb.arb
-#> <OPENMICRODATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e86746587e.asc"
-#> <OPENMETADATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e86746587e.rda"
+#> Start of batch procedure; file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_1606053f6ef2.arb
+#> <OPENMICRODATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_1606025691169.asc"
+#> <OPENMETADATA> "C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_1606025691169.rda"
 #> <SPECIFYTABLE> "V1"|"<freq>"||
 #> <SAFETYRULE> FREQ(3,10)
 #> <SPECIFYTABLE> "V1""V2"|"<freq>"||
 #> <SAFETYRULE> FREQ(3,10)
 #> <READMICRODATA>
-#> Start explore file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e86746587e.asc
+#> Start explore file: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_1606025691169.asc
 #> Start computing tables
 #> Table: V1 | <freq> has been specified
 #> Table: V1 x V2 | <freq> has been specified
@@ -275,18 +276,18 @@ secret1 <-
 #>                    Number of suppressions: 1
 #> The hypercube procedure has been applied
 #>                    1 cells have been suppressed
-#> <WRITETABLE> (1,4,,"C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e841576cef.sbs")
+#> <WRITETABLE> (1,4,,"C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_160605c2667cf.sbs")
 #> Table: V1 | <freq> has been written
-#>                    Output file name: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e841576cef.sbs
+#>                    Output file name: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_160605c2667cf.sbs
 #> <SUPPRESS> GH(2,100)
 #> Start of the hypercube protection for table V1 x V2 | <freq>
 #> End of hypercube protection. Time used 1 seconds
 #>                    Number of suppressions: 2
 #> The hypercube procedure has been applied
 #>                    2 cells have been suppressed
-#> <WRITETABLE> (2,4,AS+,"C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e841517919.sbs")
+#> <WRITETABLE> (2,4,AS+,"C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_16060147833e.sbs")
 #> Table: V1 x V2 | <freq> has been written
-#>                    Output file name: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpKSzpVY\RTA_110e841517919.sbs
+#>                    Output file name: C:\Users\YR4UKQ\AppData\Local\Temp\RtmpOcFKgq\RTA_16060147833e.sbs
 #> End of TauArgus run
 
 secret1
@@ -448,10 +449,10 @@ in a temporary folder. It is possible to retrieve the location and name
 names_asc_rda <- micro_asc_rda(microdata)
 names_asc_rda
 #> $asc_filename
-#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpKSzpVY\\RTA_110e8b894422.asc"
+#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpOcFKgq\\RTA_160602a52e38.asc"
 #> 
 #> $rda_filename
-#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpKSzpVY\\RTA_110e8b894422.rda"
+#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpOcFKgq\\RTA_160602a52e38.rda"
 ```
 
 <p style="text-align: right">
@@ -498,14 +499,14 @@ file.show("Z:/microdata.arb", pager = "internal")
 
 ```
 // Batch generated by package *rtauargus*
-// (2026-10-27 15:41:15 CET)
+// (2026-12-23 10:42:03 CET)
 <OPENMICRODATA> "Z:\microdata.asc"
 <OPENMETADATA> "Z:\microdata.rda"
 <SPECIFYTABLE> "V1"|"<freq>"||
 <SAFETYRULE> FREQ(3,10)
 <READMICRODATA>
 <SUPPRESS> GH(1,100)
-<WRITETABLE> (1,4,,"Z:\results\secretV1.csv")
+<WRITETABLE> (1,4,AS+SE+,"Z:\results\secretV1.csv")
 ```
 
 #### Elaborate example
@@ -543,14 +544,14 @@ file.show("Z:/microdata.arb", pager = "internal")
 
 ```
 // Batch generated by package *rtauargus*
-// (2026-10-27 15:41:15 CET)
+// (2026-12-23 10:42:03 CET)
 <OPENMICRODATA> "Z:\microdata.asc"
 <OPENMETADATA> "Z:\microdata.rda"
 <SPECIFYTABLE> "V1"|"<freq>"||
 <SAFETYRULE> FREQ(3,10)
 <READMICRODATA>
 <SUPPRESS> GH(1,100)
-<WRITETABLE> (1,4,,"Z:\results\secretV1.csv")
+<WRITETABLE> (1,4,AS+SE+,"Z:\results\secretV1.csv")
 ```
 
 #### Temporary files
@@ -572,11 +573,11 @@ infos_arb <-
   )
 infos_arb
 #> $arb_filename
-#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpKSzpVY\\RTA_110e8da69be.arb"
+#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpOcFKgq\\RTA_16060277b243b.arb"
 #> 
 #> $output_names
-#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpKSzpVY\\RTA_110e81af67592.sbs"
-#> [2] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpKSzpVY\\RTA_110e8452079c1.sbs"
+#> [1] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpOcFKgq\\RTA_160607902605.sbs" 
+#> [2] "C:\\Users\\YR4UKQ\\AppData\\Local\\Temp\\RtmpOcFKgq\\RTA_1606031b75822.sbs"
 ```
 
 <p style="text-align: right">
@@ -611,7 +612,7 @@ secret2 <- run_arb("Z:/microdata.arb", missing_dir = "create")
 #>                    Number of suppressions: 1
 #> The hypercube procedure has been applied
 #>                    1 cells have been suppressed
-#> <WRITETABLE> (1,4,,"Z:\results\secretV1.csv")
+#> <WRITETABLE> (1,4,AS+SE+,"Z:\results\secretV1.csv")
 #> Table: V1 | <freq> has been written
 #>                    Output file name: Z:\results\secretV1.csv
 #> End of TauArgus run
@@ -723,29 +724,29 @@ below:
 
 
 
-|Option                       |Default value                        |Type      | Function concerned|
-|:----------------------------|:------------------------------------|:---------|------------------:|
-|rtauargus.decimals           |0                                    |integer   |            tab_rda|
-|rtauargus.decimals           |0                                    |integer   |      micro_asc_rda|
-|rtauargus.totcode            |"Total"                              |character |            tab_rda|
-|rtauargus.totcode            |"Total"                              |character |      micro_asc_rda|
-|rtauargus.missing            |""                                   |character |      micro_asc_rda|
-|rtauargus.hierleadstring     |"@"                                  |character |      micro_asc_rda|
-|rtauargus.hierleadstring     |"@"                                  |character |            tab_rda|
-|rtauargus.separator          |","                                  |character |            tab_arb|
-|rtauargus.separator          |","                                  |character |            tab_rda|
-|rtauargus.response_var       |"&lt;freq&gt;"                       |character |          micro_arb|
-|rtauargus.weighted           |FALSE                                |logical   |          micro_arb|
-|rtauargus.linked             |FALSE                                |logical   |          micro_arb|
-|rtauargus.output_type        |"4"                                  |character |            tab_arb|
-|rtauargus.output_type        |"4"                                  |character |          micro_arb|
-|rtauargus.output_options     |""                                   |character |          micro_arb|
-|rtauargus.output_options     |""                                   |character |            tab_arb|
-|rtauargus.missing_dir        |"stop"                               |character |            run_arb|
-|rtauargus.tauargus_exe       |""                                   |character |            run_arb|
-|rtauargus.show_batch_console |FALSE                                |logical   |            run_arb|
-|rtauargus.import             |FALSE                                |logical   |            run_arb|
-|rtauargus.is_tabular         |TRUE                                 |logical   |            run_arb|
+|Option                       |Default value  |Type      | Function concerned|
+|:----------------------------|:--------------|:---------|------------------:|
+|rtauargus.decimals           |0              |integer   |            tab_rda|
+|rtauargus.decimals           |0              |integer   |      micro_asc_rda|
+|rtauargus.totcode            |"Total"        |character |            tab_rda|
+|rtauargus.totcode            |"Total"        |character |      micro_asc_rda|
+|rtauargus.missing            |""             |character |      micro_asc_rda|
+|rtauargus.hierleadstring     |"@"            |character |      micro_asc_rda|
+|rtauargus.hierleadstring     |"@"            |character |            tab_rda|
+|rtauargus.separator          |","            |character |            tab_arb|
+|rtauargus.separator          |","            |character |            tab_rda|
+|rtauargus.response_var       |"&lt;freq&gt;" |character |          micro_arb|
+|rtauargus.weighted           |FALSE          |logical   |          micro_arb|
+|rtauargus.linked             |FALSE          |logical   |          micro_arb|
+|rtauargus.output_type        |"4"            |character |            tab_arb|
+|rtauargus.output_type        |"4"            |character |          micro_arb|
+|rtauargus.output_options     |""             |character |          micro_arb|
+|rtauargus.output_options     |""             |character |            tab_arb|
+|rtauargus.missing_dir        |"stop"         |character |            run_arb|
+|rtauargus.tauargus_exe       |""             |character |            run_arb|
+|rtauargus.show_batch_console |FALSE          |logical   |            run_arb|
+|rtauargus.import             |FALSE          |logical   |            run_arb|
+|rtauargus.is_tabular         |TRUE           |logical   |            run_arb|
 
 
 
@@ -778,7 +779,7 @@ rtauargus_options()
 #> [1] "stop"
 #> 
 #> $rtauargus.output_options
-#> [1] ""
+#> [1] "AS+SE+"
 #> 
 #> $rtauargus.output_type
 #> [1] "4"
@@ -793,7 +794,7 @@ rtauargus_options()
 #> [1] FALSE
 #> 
 #> $rtauargus.tauargus_exe
-#> [1] "C:/path/to/TauArgus/TauArgus.exe"
+#> [1] "Y:/Logiciels/TauArgus/TauArgus4.2.3/TauArgus.exe"
 #> 
 #> $rtauargus.totcode
 #> [1] "Total"
@@ -838,7 +839,7 @@ str(rtauargus_options())
 #>  $ rtauargus.response_var      : chr "VAL"
 #>  $ rtauargus.separator         : chr ","
 #>  $ rtauargus.show_batch_console: logi FALSE
-#>  $ rtauargus.tauargus_exe      : chr "C:/path/to/TauArgus/TauArgus.exe"
+#>  $ rtauargus.tauargus_exe      : chr "Y:/Logiciels/TauArgus/TauArgus4.2.3/TauArgus.exe"
 #>  $ rtauargus.totcode           : chr "Total"
 #>  $ rtauargus.weighted          : logi FALSE
 ```
@@ -867,7 +868,7 @@ str(rtauargus_options())
 #>  $ rtauargus.response_var      : chr "<freq>"
 #>  $ rtauargus.separator         : chr ","
 #>  $ rtauargus.show_batch_console: logi FALSE
-#>  $ rtauargus.tauargus_exe      : chr "C:/path/to/TauArgus/TauArgus.exe"
+#>  $ rtauargus.tauargus_exe      : chr "Y:/Logiciels/TauArgus/TauArgus4.2.3/TauArgus.exe"
 #>  $ rtauargus.totcode           : chr "Total"
 #>  $ rtauargus.weighted          : logi FALSE
 ```
@@ -950,8 +951,8 @@ For any return or error report, please use
 
 - Author: **<a href="mailto:pierre-yves.berrard@insee.fr">Pierre-Yves Berrard</a>**
 - Updated by: **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>**
-- Last update: **27/10/2026**
-- Version of rtauargus used: **1.3.6**
+- Last update: **23/12/2026**
+- Version of rtauargus used: **1.3.7**
 - Version of &tau;-Argus used : **TauArgus 4.2.3**
 - R version used :  **4.5.3**
 

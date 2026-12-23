@@ -1,5 +1,5 @@
 ---
-title: "Comment poser du secret sur des tableaux à 4 ou 5 dimensions avec `rtauargus`?"
+title: "Comment poser du secret sur des tableaux à 4 ou 5 dimensions avec rtauargus ?"
 subtitle: <h2>![logo rtauargus](../man/figures/rtauargus_logo_small.png)</h2>
 output:
   rmarkdown::html_vignette:
@@ -8,7 +8,7 @@ output:
     number_section: true
     fig_caption: true
 vignette: >
-  %\VignetteIndexEntry{Gestion des tableaux à 4 ou 5 dimensions}
+  %\VignetteIndexEntry{Comment poser du secret sur des tableaux à 4 ou 5 dimensions avec rtauargus ?}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -166,13 +166,28 @@ Nous présentons ici un exemple de pose de secret sur un tableau à 4 dimensions
 
 ``` r
 library(tictoc)
-#> 
-#> Attachement du package : 'tictoc'
-#> L'objet suivant est masqué depuis 'package:rtauargus':
-#> 
-#>     shift
 library(dplyr)
+#> 
+#> Attachement du package : 'dplyr'
+#> Les objets suivants sont masqués depuis 'package:stats':
+#> 
+#>     filter, lag
+#> Les objets suivants sont masqués depuis 'package:base':
+#> 
+#>     intersect, setdiff, setequal, union
 library(rtauargus)
+#> 
+#> Tau-Argus : not found
+#>   (you will be asked to select TauArgus.exe when it is first needed)
+#> 
+#>   To set the location permanently (saved in .Renviron) :
+#>     set_tauargus_exe("path/to/TauArgus.exe", install = TRUE)
+#> 
+#>   To set it for the current session only :
+#>     set_tauargus_exe("path/to/TauArgus.exe")
+#> 
+#>   To display all the options of the package :
+#>     rtauargus_options()
 ```
 
 
@@ -253,6 +268,8 @@ res_wi_split <- tab_rtauargus(
     split_tab = TRUE
 )
 #> 
+#> rtauargus: when protecting tables of magnitude data (volume tables), it is recommended to use the OPT(1,1000) suppression method (i.e. suppress = "OPT(1,1000)"). OPT produces more accurate protection intervals than the default MOD(1,5,1,0,0) method, at the cost of a longer execution time. For frequency counts, the default method is generally sufficient.
+#> 
 #> Reducing dims...
 #>  datatest1 
 #> 
@@ -266,9 +283,13 @@ res_wi_split <- tab_rtauargus(
 #>   535.0   536.5   538.0   538.0   539.5   541.0 
 #> 
 #> 
-#> --- Current table to treat: datatest1_1 | loop iter : 1 ---            --- Current table to treat: datatest1_2 | loop iter : 2 ---            --- Current table to treat: datatest1_1 | loop iter : 3 ---            --- Current table to treat: datatest1_2 | loop iter : 4 ---            --- Current table to treat: datatest1_1 | loop iter : 5 ---
+#> --- Current table to treat: datatest1_1 | loop iter : 1 ---
+#> Tau-Argus could not be found. Please select the TauArgus.exe file in the window that opens.
+#> The location of Tau-Argus has been stored in U:/R/.Renviron.
+#> It will be used automatically in future R sessions.
+#> --- Current table to treat: datatest1_2 | loop iter : 2 ---            --- Current table to treat: datatest1_1 | loop iter : 3 ---            --- Current table to treat: datatest1_2 | loop iter : 4 ---            --- Current table to treat: datatest1_1 | loop iter : 5 ---
 tictoc::toc()
-#> 45.91 sec elapsed
+#> 75.19 sec elapsed
 ```
 
 La réduction de dimensions a conduit à construire deux sous-tableaux de 3
@@ -290,7 +311,7 @@ str(res_wi_split)
 #>  $ is_secret_prim: logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
 #>  $ nb_obs_rnd    : num  115 89 21 110 6 ...
 #>  $ pizzas_tot_abs: num  8447 769 1301 532 7915 ...
-#>  $ is_secret_1   : logi  FALSE TRUE TRUE TRUE TRUE TRUE ...
+#>  $ is_secret_1   : logi  FALSE TRUE FALSE TRUE TRUE TRUE ...
 #>  $ is_secret_2   : logi  FALSE TRUE TRUE TRUE TRUE TRUE ...
 #>  $ is_secret_3   : logi  FALSE TRUE TRUE TRUE TRUE TRUE ...
 #>  $ is_secret_4   : logi  FALSE TRUE TRUE TRUE TRUE TRUE ...
@@ -314,13 +335,13 @@ stats_wi_split
 #>   flag   n
 #> 1    A  79
 #> 2    B  35
-#> 3    D 280
-#> 4    V 295
+#> 3    D 278
+#> 4    V 297
 ```
 
 Avec l'option de découpage du tableau de départ, la pose du secret sur
 le tableau à 4 dimensions génère
-280 suppressions secondaires.
+278 suppressions secondaires.
 
 #### Comparaison avec une pose du secret sans réduire la dimension de la table
 
@@ -370,13 +391,13 @@ res_wo_split <- tab_rtauargus(
 #>                    Please check the results carefully.
 #>                    
 #> End of modular protection. Time used 306 seconds
-#>                    Number of suppressions: 284
+#>                    Number of suppressions: 281
 #> <WRITETABLE> (1,4,,"Z:\confidentialite\rtauargus\vignettes\example_1\wo_split\datatest1.csv")
 #> Table: treff x cj x A10 x type_distrib | pizzas_tot has been written
 #>                    Output file name: Z:\confidentialite\rtauargus\vignettes\example_1\wo_split\datatest1.csv
 #> End of TauArgus run
 tictoc::toc()
-#> 313.35 sec elapsed
+#> 311.05 sec elapsed
 ```
 
 Avec seulement 689 lignes et aucune variable hiérarchique, la pose directe du
@@ -397,12 +418,12 @@ stats_wo_split
 #>   flag   n
 #> 1    A  79
 #> 2    B  35
-#> 3    D 262
-#> 4    V 313
+#> 3    D 256
+#> 4    V 319
 ```
 
 La pose directe du secret sur le tableau à 4 dimensions génère
-262 suppressions secondaires.
+256 suppressions secondaires.
 
 
 On peut observer que le traitement de la table à 4 dimensions directement
@@ -419,7 +440,7 @@ tableau original et de la façon dont les sous-tableaux vont être construits.
 - Auteurs : **<a> Wistan Pomel </a>** & **<a> Andre-Raymond Socard </a>** &
 **<a href="mailto:julien.jamme@insee.fr">Julien Jamme</a>** &
 **<a>Nathanael Rastout</a>**
-- Dernière mise à jour : **21/12/2026**
+- Dernière mise à jour : **23/12/2026**
 - Version de rtauargus utilisée : **1.3.7**
 - Version de &tau;-Argus utilisée : **TauArgus 4.2.3**
 - Version de R utilisée :  **4.5.3**
